@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795851593;
-	b=shQm6pMLCLXspk/lC/hvLp6h62W7XpBcKugbA60oYNBKbk1Xt8VIuq+0ObMwUZglhRGw
-	 jE6oMX+mkbb7kzvsW/9pBFI7f24RdrQluF451ai8nZt5NiIF/WSIqRAoD8czbmI/eKIj4
-	 tBcEpfCyxn/ZmWCMDnY+273xkOxkZ4l/mCcfv69j9RTCzLCF9EQ8xwQMBbixLwTaCxEwp
-	 TUzWg0U/DwcxF1rUYjQm/r8+eCW/ioY46p7XTifatj6lo2hzq7mrXcEk8HzlB7SwMgMt6
-	 ePYyN8JZlkvW18UJA6q7fxR4qZqdMHl6cd/M50XbLYOYP+XiGWSHLFvtoPvp83HWrhQ==
+	t=1795956992;
+	b=qbERyxGLPC24KaeqNukfT3Ax03I8GqF3u1LyoYU0qkcfGpPmafpxgzHw8HojHlqB2OoI
+	 AAfFnP51xCUFPhRhuv+HF7fuUVBfj1tEg1fCNgvfIOIKQWbyh+16bOmGoOl5fqQFmMdO3
+	 6TxL1sTzpmvdn3bJIeTDT76JWHv0z6hewExOJRVLNjfQi0xU6k4bAVon33ZV1itKUaG9U
+	 wHs23olB84y0WoCfESfRAfOghsJvN00EMxAT30AKOOfK1ZHgMnNAxFdPYACufkAGoqg1X
+	 YU2PVRjMEhCfayQpj/7ywhYi9zkZ1Sdk7lu7H8RUIbHohtjjZASBB2dATeP3SHYM6hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795851593;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=k9y3bMursUy3wpJn2rgu9TuWODUOLA/aZV1VAd6X7oQ=;
-	b=BEpuaJP2zu8KUUCOXTdQZXdpBMQAGsszfiOlfwRYmTzoYuShqPqaBwgRKNz4YpT5LI0T
-	 LGUBhhrnfgxP0SjVjSNQTV0m9ipfQOmfSxrTij3r0iH6Ol9Ci2rvI4BkYYDFjVChFd8L8
-	 Sx6wWyd30929iaCyLFQmg3g8fjRxUXtAiwDFaqz2eqclJdaN+GTMX+ckkszlxzpj150l+
-	 TeyrsBOcFtGuKzgu/HDpM5D4dwsKWADqK7rEgVVXPwmijn5IYV81njX9VOb+7HJPV2Van
-	 1ieM8l4dgaxO3cwJOl7ar320yVgMcbVVa+hSlaTHDe29L8iEGhaeJEqzcFt7YuIeJuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795956992;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UrikbiNksnOCLpTBhsEX2rsI7qoXNM5zL5R6TgDaQxg=;
+	b=oZFkV7CQj8nrssJGYHFOLV9EzenvskGWsTZcvrS3NlbImvFFUSpHOETsCf9EA9izMMkU
+	 E1U0hXcQkzgOiBkSasunbqQCbiPElIFEZRli1kMfMTltilKUXPUYmmXVi14GsfvAa65s1
+	 +aLZT1sg40H9ttyvfwxhX5R/WogG7/gU1yWbJtbERO1rkeFsDSpubm0WrfKb6y8ZRLDFL
+	 3AYqgQR78JEV4R0e4LS9U+vVOSEdbtuQQ4eOTDfvl3etMzbFWgISry/5u9vYHgrvJtlR/
+	 7Hujgg01MC0Qt9+HiMNpnXTM5cUWzuZvnO5UHrrJhLEtdEmb0uO3ZT5HRZNot3FaA7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PLZWOO6B;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPjYrS4S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D21606A324
-	for <linux-openrisc@vger.kernel.org>; Sat, 28 Nov 2026 07:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33D21606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6A1606A31C;
+	Sun, 29 Nov 2026 12:56:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PLZWOO6B
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso107814695e9.1
-        for <linux-openrisc@vger.kernel.org>; Fri, 27 Nov 2026 23:39:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795851590; x=1796456390; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=k9y3bMursUy3wpJn2rgu9TuWODUOLA/aZV1VAd6X7oQ=;
-        b=PLZWOO6BB/irMU2VX1CU+Rts0OMgXwGkEpk+crIqnwDZeR/GsqpNZxtuPQesed9P4X
-         AAPtbbkGkf/eNiljKJmC3dSbH4NmHhdOdehCgM0yIB1AJK0dWixx3xOvAwhOC15O/dDI
-         6KwFPldv7Ofi9yvT2R0vavnS/LRVaijRdTMjQon5E49KDat6KHyDbLv1SfjT52/Uzfva
-         p4NNKBgEm4C5Suv6WynDjPPNPe4rRmHD3SsrA8I6wGDRnX7eVha+MBFjmewXkuFvyFQq
-         ZanIowFRxK+1s9rzdoUWokhMQqXfwckVz2uzUcOr4ODEIqk9yRBrsYAM46ToNvllscHN
-         e91g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795851590; x=1796456390;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=k9y3bMursUy3wpJn2rgu9TuWODUOLA/aZV1VAd6X7oQ=;
-        b=DA7OfpBzNWEdd8MN+hkljfWmduDEEnCe4yuY4r6tD/15+aNfSOirMKlrIoSXB9bs9h
-         rfb4LQ5c0TU0npyLm/XBQkKbqaL+7KQEf9yeeXbKBpvM1F1RwGu5TY/ciiW88uovpt2J
-         dCuNkHepKvEa8VSAHJM61upds7KmluqLUmQO8AUFTtaEIw7cxllP2ipuef2AkxqvPCp3
-         /OefqECuf6lcuqRoVdvHPwBCK2sr7NOSxpOF51ZpA9mLjunybTgfeIHV5p5OCdzMikIY
-         m3lK1hoqD+NoUpgBd3LObrcDd1kRR9wyGjJazgSNdH+KhpP5sX0mDAV0wT2kc+Hy1VR5
-         u4MQ==
-X-Forwarded-Encrypted: i=1; AL+hErH/otbzYTbaLvNufb4foVl41pA4u09Hzqv+W3+jy/0EmpN9xN66+1xBYKj3IYpAlZYXwWGtVEqZ121m7Zc6YQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Wl/liu0Sud6f1nUQ9Chb/Z7/6+b/6G+eICXfrp3xZm5USCDLM
-	j1DdxCmM49OmS1/lOsyWmRO5Pv1XNd0MU/3iwSQ2eADF9cStRgWGAMyb
-X-Gm-Gg: AZFdTZfgys+Hrwa7VHiLqkPH1ESmI7h1MFRzxlyoVKZC9zUn6IibvXvvfquDZskFJjA
-	z80h4T+ai/8fLeKR9OJ2eIJVCX6j663xe9cr5MdSNkwOdfTpsYdfYQHITahgXxK+eY/qAyhHlO7
-	vqbUwAnI/dC2McRs5Zn5hQZX3sbFjKsDk8+YbuF79ASOkSLkNLz0ECo2oQ9SDXYqauwtZ2DT6vA
-	q8yHxDQlC1MBci36VL2CY8H9cYIQQ++NY35EeQWfqlm+HkMDp4RTSUlP0mngaFyjxypH42QBqib
-	pFI0Hnb5MMIN+u6K3B3ia2laTLaArGy0VYRHCeSD1FzX9EnYIq0GUGGkubXj2UwqUoORe/wVgXx
-	QXJzPKXB9WUhrj5YxkoLw98z++rqtVeCGIybEykM+CFeHQb7SWLTvJi5w/wf63PegaS1QJ/Pn9g
-	qto63HA5tCxKESScTa7r3AFTM4MwHw5/sSgK4pblDeNuB160gwzbdLRqRaYUgFEqmDGj1CwshQ7
-	s5MiUKggnnOokeTmtJmydLTaeslznxly1tzMbqcPmNR7MgO0txoDQ1k1aUyXBJdUftYuMU+tTPt
-	MOqHHVwd1Dyhm7LNkI1zkhvphD0aXnR1WUrBOIAOYQd+MWI5oOh3AAJIlVQXdaa7zc6F6nVSi+s
-	4KPNN0CuEB41hVTeL9Da9x2xku2Qu
-X-Received: by 2002:a05:600c:4e0b:b0:49f:e772:6ddf with SMTP id 5b1f17b1804b1-4bb8881ae90mr555018665e9.32.1795851590084;
-        Fri, 27 Nov 2026 23:39:50 -0800 (PST)
-Received: from localhost (brnt-04-b2-v4wan-170138-cust2432.vm7.cable.virginm.net. [94.175.9.129])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8533579csm647603755e9.2.2026.11.27.23.39.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 27 Nov 2026 23:39:49 -0800 (PST)
-Date: Sat, 28 Nov 2026 07:39:48 +0000
-From: Stafford Horne <shorne@gmail.com>
-To: Sahil <sahilcdq0@gmail.com>
-Cc: jonas@southpole.se, stefan.kristiansson@saunalahti.fi,
-	naveen@kernel.org, davem@davemloft.net, mhiramat@kernel.org,
-	pjw@kernel.org, wangruikang@iscas.ac.cn, namcao@linutronix.de,
-	kees@kernel.org, linux-openrisc@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/4] openrisc: Add KProbes
-Message-ID: <awqFRDdsH3S47XgT@antec>
-References: <20260930202744.50489-1-sahilcdq0@gmail.com>
- <20261026201240.107462-3-sahilcdq0@gmail.com>
- <avAo140Wc1CerVwf@antec>
- <33becbe3-867a-4e54-8471-7f0101af8623@gmail.com>
- <avkOmdojYYJkeer4@antec>
- <af1d4e40-9d2f-4a7a-bd0c-3661b07a4599@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPjYrS4S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BB01F00898;
+	Sun, 29 Nov 2026 12:56:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795956991;
+	bh=UrikbiNksnOCLpTBhsEX2rsI7qoXNM5zL5R6TgDaQxg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=SPjYrS4SApXYEemR3tZKBStHNggnLy5CGqkpDHeOgwzhm4n+DEeAXoAMrS1JSI/S1
+	 9O2innSPx1gh5pifBD3zaWBgVL7qltIvQdUYdcWaQY/Xd+ihlYzIXzf9tNXnnInE1g
+	 pnGJ0iBKgOqZ21GkL6RT7zFpFzTen2/OLY79gk7Ml1E4+jBXcH8+ha9F4Rja54a9Q5
+	 6geG8Wm8ypzXMNL5/lsBbY7h0V7HRIczNbo5fYemQ/iiWjcl95gflHoxmmCgSPhajp
+	 m0gvxxVwXhKH26z85Dwv5lrhwdmNEboFeutDPxE4SeqBnpVsGbWKpO+v21G0QL1OdK
+	 nDQGqBws8TVSQ==
+Message-ID: <02ddd9ae-a391-4dea-8cee-a66118bbb0a8@kernel.org>
+Date: Sun, 29 Nov 2026 13:56:16 +0100
 X-Mailing-List: linux-openrisc@vger.kernel.org
 List-Id: <linux-openrisc.vger.kernel.org>
 List-Post: <mailto:linux-openrisc@vger.kernel.org>
@@ -105,227 +51,245 @@ List-Unsubscribe: <mailto:linux-openrisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-openrisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <af1d4e40-9d2f-4a7a-bd0c-3661b07a4599@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v2 07/21] mm/pgtable: define
+ (pgd|p4d|pud)_offset_lockless() for folded page tables
+To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
+ Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
+ Michal Hocko <mhocko@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Tianrui Zhao <zhaotianrui@loongson.cn>, Bibo Mao <maobibo@loongson.cn>,
+ Anup Patel <anup@brainfault.org>, Atish Patra <atish.patra@linux.dev>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
+ <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Jonas Bonn <jonas@southpole.se>,
+ Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
+ Stafford Horne <shorne@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
+ kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linux-openrisc@vger.kernel.org
+References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
+ <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261102-dummy_ptxp3-v2-7-78840b2ec73c@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Nov 18, 2026 at 11:21:43AM +0530, Sahil wrote:
-> On 11/15/26 7:14 AM, Stafford Horne wrote:
-> > On Fri, Nov 13, 2026 at 10:43:55PM +0530, Sahil wrote:
-> > > On 11/8/26 1:16 PM, Stafford Horne wrote:
-> > > > On Tue, Oct 27, 2026 at 01:42:38AM +0530, Sahil Siddiq wrote:
-> > > > > Add KProbes support for OpenRISC. This work is primarily based
-> > > > > on similar work done for LoongArch, MIPS and RISC-V.
-> > 
-> > [snip]
-> > 
-> > > > > +++ b/arch/openrisc/include/asm/kprobes.h
-> > 
-> > [snip]
-> > 
-> > > > > +#define flush_insn_slot(p)		do { } while (0)
-> > > > 
-> > > > On openrisc I think we need to implement flush_insn_slot.  As our
-> > > > copy's only affect data caches instruction caches may end up being
-> > > > stale.  This is really hard to detect as context switches invalidate
-> > > > a lot of the instruction cache lines, but not all.
-> > > > 
-> > > > I fixed this for text patching recently with commit aca063c90245
-> > > > ("openrisc: Fix jump_label smp syncing")
-> > > 
-> > > Understood. In the same commit [1], you have also mentioned that
-> > > invalidating all the cache lines is less expensive than keeping
-> > > track of which line needs to be invalidated.
-> > > 
-> > > In case of KProbes, where a KProbe at a specific instruction is
-> > > armed or disarmed:
-> > > 
-> > > void arch_arm_kprobe(struct kprobe *p) {
-> > >      patch_insn_write(p->addr, KPROBE_BP_INSN);
-> > >      flush_insn_slot(p);
-> > > }
-> > > 
-> > > void arch_disarm_kprobe(struct kprobe *p) {
-> > >      patch_insn_write(p->addr, p->opcode);
-> > >      flush_insn_slot(p);
-> > > }
-> > > 
-> > > Should only that page be invalidated? Or is it ok to invalidate all
-> > > lines?
-> > 
-> > I think you only need to flush the part of the kprobe data structure that has
-> > code that is updated, for example p->addr.  Since you have all of that
-> > information tracked for you in the kprobe structures it should be pretty simple.
-> > That was not the case for text patching.
-> > 
-> > Note, I had a look this is needed for init_aggr_kprobe() which copies code from
-> > one prope to another.
-> > 
-> > Note 2, for arch_arm_kprobe/arch_disarm_kprobe we use patch_insn_write which
-> > internally does a icache invalidation alredy.  So I think the call to
-> > flush_insn_slot() in arch_disarm_kprobe()/arch_arm_kprobe() is not needed.
-> > 
+On 11/2/26 12:21, Yeoreum Yun wrote:
+> From: "David Hildenbrand (Arm)" <david@kernel.org>
 > 
-> Got it, thank you for the clarification.
+> The default helpers fallback to pud_offset(), passing a pointer to the
+> stack value.
 > 
-> > > > > +#define kretprobe_blacklist_size	0
-> > > > > +
-> > > > > +void arch_remove_kprobe(struct kprobe *p);
-> > > > > +int kprobe_fault_handler(struct pt_regs *regs, int trapnr);
-> > > > > +bool kprobe_breakpoint_handler(struct pt_regs *regs);
-> > > > > +bool kprobe_singlestep_handler(struct pt_regs *regs);
-> > > > > +#else /* !CONFIG_KPROBES */
-> > > > > +static inline bool kprobe_breakpoint_handler(struct pt_regs *regs)
-> > > > > +{
-> > > > > +	return false;
-> > > > > +}
-> > > > > +
-> > > > > +static inline bool kprobe_singlestep_handler(struct pt_regs *regs)
-> > > > > +{
-> > > > > +	return false;
-> > > > > +}
-> > > > > +#endif /* CONFIG_KPROBES */
-> > > > > +#endif /* __ASM_OPENRISC_KPROBES_H */
-> > > > > diff --git a/arch/openrisc/kernel/Makefile b/arch/openrisc/kernel/Makefile
-> > > > > index 150779fbf010..2ac824867963 100644
-> > > > > --- a/arch/openrisc/kernel/Makefile
-> > > > > +++ b/arch/openrisc/kernel/Makefile
-> > > > > @@ -14,6 +14,7 @@ obj-$(CONFIG_SMP)		+= smp.o sync-timer.o
-> > > > >    obj-$(CONFIG_STACKTRACE)	+= stacktrace.o
-> > > > >    obj-$(CONFIG_MODULES)		+= module.o
-> > > > >    obj-$(CONFIG_OF)		+= prom.o
-> > > > > +obj-$(CONFIG_KPROBES)		+= kprobes.o
-> > > > >    obj-y	+= patching.o
-> > > > >    clean:
-> > > > > diff --git a/arch/openrisc/kernel/entry.S b/arch/openrisc/kernel/entry.S
-> > > > > index c7e90b09645e..cd28bf1f7a3b 100644
-> > > > > --- a/arch/openrisc/kernel/entry.S
-> > > > > +++ b/arch/openrisc/kernel/entry.S
-> > > > > @@ -15,6 +15,7 @@
-> > > > >    #include <linux/linkage.h>
-> > > > >    #include <linux/pgtable.h>
-> > > > > +#include <asm/asm.h>
-> > > > >    #include <asm/processor.h>
-> > > > >    #include <asm/unistd.h>
-> > > > >    #include <asm/thread_info.h>
-> > > > > @@ -640,6 +641,7 @@ ENTRY(_sys_call_handler)
-> > > > >    	/* r30 is the only register we clobber in the fast path */
-> > > > >    	/* r30 already saved */
-> > > > >    /*	l.sw    PT_GPR30(r1),r30 */
-> > > > > +_ASM_NOKPROBE(_sys_call_handler)
-> > > > 
-> > > > How is this working for these not function symbols?  _ASM_NOKPROBE registers a
-> > > > sybmol (in this case just a macro address) into the _kprobe_blacklist.  I think
-> > > > withing kprobe.c it uses these _kprobe_blacklist entries to detect ranges that
-> > > > cannot be probed.  However, in this case I think you are not able to get range
-> > > > information.
-> > > 
-> > > _ASM_NOKPROBE and NOKPROBE_SYMBOL (for functions in C) expand to the
-> > > same thing functionally. The kernel treats these labels as symbols as
-> > > well. I verified this using "nm".
-> > > 
-> > > When a KProbe is registered using an address instead of the symbol_name,
-> > > "register_kprobe()" [2] at kernel/kprobes.c indirectly calls
-> > > "within_kprobe_blacklist()" [3] which performs "kprobe_lookup_name()".
-> > > It then checks if that name is in the blacklist. This blacklist
-> > > includes the names of the asm functions as well.
-> > > 
-> > > I wrote this test module [4] to verify that an address in memcpy's range,
-> > > for example, is also blacklisted.
-> > 
-> > Right, I think for C functions this is fine.  But for OpenRISC assembly I think
-> > we do not provide enough info for this to work correctly.
-> > 
-> > For example above _sys_call_handler, is just a label.
-> > 
-> > In other architectures they do something like this:
-> > 
-> >      SYM_CODE_START(handle_syscall)
-> > 	    UNWIND_HINT_UNDEFINED
-> > 	    csrrd           t0, PERCPU_BASE_KS
-> > ...
-> > 	    bl              do_syscall
-> > 
-> > 	    STACKLEAK_ERASE
-> > 	    RESTORE_ALL_AND_RET
-> >      SYM_CODE_END(handle_syscall)
-> >      _ASM_NOKPROBE(handle_syscall)
-> > 
-> > The SYM_CODE_START/SYM_CODE_END macros or similar are not used in OpenRISC, I
-> > think we need something to define the beginning and end of our asm macros
-> > in order for this to work.
+> Let's provide variants that do exactly what (pgd|p4d|pud)_offset() do,
+> but ignore the passed pgd_t/p4d_t/pud_t, consequently not working on a
+> pointer to the stack value like the default handlers would.
 > 
-> Sorry, I am still not very clear here. My understanding from the implementation
-> of kprobe_lookup_name [1] is that the kernel determines which function's/symbol's
-> range an address belongs to by fetching the symbol that appears before and after
-> this address in its sequence of symbols (kallsyms_seqs_of_names [2]). Since the
-> kernel is treating the labels of asm functions also as symbols, it already has
-> the symbol's offset.
->
-> In OpenRISC, some symbols like _sys_call_handler are wrapped in ENTRY() which is
-> identical to SYM_FUNC_START() [3], while other labels don't have this wrapper.
-> Labels without the wrapper are being treated as local symbols while those with
-> ENTRY() are being treated as global symbols.
+> With this patch, Drop the arm64 custom variant that did that. As it documents:
 > 
-> I agree that none of the non-C functions are suffixed with SYM_*_END() which is
-> where the symbol's size/range is being set [4]. But I don't think this is required
-> when the kernel performs a lookup on the address to get the corresponding symbol.
-> Please let me know what your thoughts are.
+> 	Note: reusing the original pointer means that it may be
+> 	dereferenced the same (live) page-table entry multiple times.
+> 	This is safe because it is still only loaded once in the
+> 	context of each level and the CPU guarantees same-address
+> 	read-after-read ordering.
+> 
+> Do not document this, as the double read will be removed in the next patch.
+> 
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  arch/arm64/include/asm/pgtable.h    | 23 -----------------------
+>  include/asm-generic/pgtable-nop4d.h |  7 +++++++
+>  include/asm-generic/pgtable-nopmd.h |  7 +++++++
+>  include/asm-generic/pgtable-nopud.h |  7 +++++++
+>  4 files changed, 21 insertions(+), 23 deletions(-)
+> 
+> diff --git a/arch/arm64/include/asm/pgtable.h b/arch/arm64/include/asm/pgtable.h
+> index 763c5a411d64e..b391f325670f8 100644
+> --- a/arch/arm64/include/asm/pgtable.h
+> +++ b/arch/arm64/include/asm/pgtable.h
+> @@ -1141,29 +1141,6 @@ static inline bool pgtable_l5_enabled(void) { return false; }
+>  #define p4d_clear_fixmap()
+>  
+>  #define p4d_offset_kimg(dir,addr)	((p4d_t *)dir)
+> -
+> -static inline
+> -p4d_t *p4d_offset_lockless_folded(pgd_t *pgdp, pgd_t pgd, unsigned long addr)
+> -{
+> -	/*
+> -	 * With runtime folding of the pud, pud_offset_lockless() passes
+> -	 * the 'pgd_t *' we return here to p4d_to_folded_pud(), which
+> -	 * will offset the pointer assuming that it points into
+> -	 * a page-table page. However, the fast GUP path passes us a
+> -	 * pgd_t allocated on the stack and so we must use the original
+> -	 * pointer in 'pgdp' to construct the p4d pointer instead of
+> -	 * using the generic p4d_offset_lockless() implementation.
+> -	 *
+> -	 * Note: reusing the original pointer means that we may
+> -	 * dereference the same (live) page-table entry multiple times.
+> -	 * This is safe because it is still only loaded once in the
+> -	 * context of each level and the CPU guarantees same-address
+> -	 * read-after-read ordering.
+> -	 */
+> -	return p4d_offset(pgdp, addr);
+> -}
+> -#define p4d_offset_lockless p4d_offset_lockless_folded
+> -
+>  #endif  /* CONFIG_PGTABLE_LEVELS > 4 */
+>  
+>  #define pgd_set_fixmap(addr)	((pgd_t *)set_fixmap_offset(FIX_PGD, addr))
+> diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+> index c6a5a43899b50..019c3f074b771 100644
+> --- a/include/asm-generic/pgtable-nop4d.h
+> +++ b/include/asm-generic/pgtable-nop4d.h
+> @@ -39,6 +39,13 @@ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
+>  	return (p4d_t *)pgd;
+>  }
+>  
+> +static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
+> +		unsigned long address)
+> +{
+> +	return (p4d_t *)pgdp;
+> +}
+> +#define p4d_offset_lockless p4d_offset_lockless
+> +
+>  #define p4d_val(x)				(pgd_val((x).pgd))
+>  #define __p4d(x)				((p4d_t) { __pgd(x) })
+>  
+> diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
+> index 4e5aaf253b6a5..1dd5b165234be 100644
+> --- a/include/asm-generic/pgtable-nopmd.h
+> +++ b/include/asm-generic/pgtable-nopmd.h
+> @@ -49,6 +49,13 @@ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
+>  }
+>  #define pmd_offset pmd_offset
+>  
+> +static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
+> +		unsigned long address)
+> +{
+> +	return (pmd_t *)pudp;
+> +}
+> +#define pmd_offset_lockless pmd_offset_lockless
+> +
+>  #define pmd_val(x)				(pud_val((x).pud))
+>  #define __pmd(x)				((pmd_t) { __pud(x) } )
+>  
+> diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
+> index 6c9bca78047c4..5a2b0a81ae197 100644
+> --- a/include/asm-generic/pgtable-nopud.h
+> +++ b/include/asm-generic/pgtable-nopud.h
+> @@ -47,6 +47,13 @@ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
+>  }
+>  #define pud_offset pud_offset
+>  
+> +static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
+> +		unsigned long address)
+> +{
+> +	return (pud_t *)p4dp;
+> +}
+> +#define pud_offset_lockless pud_offset_lockless
+> +
+>  #define pud_val(x)				(p4d_val((x).p4d))
+>  #define __pud(x)				((pud_t) { __p4d(x) })
+>  
+> 
 
-Right, I am talking about within_kprobe_blacklist [1].  This is used when
-checking if an address is OK to add a kprobe.  I think this is the main reason
-for adding _ASM_NOKPROBE.
+This commit seems to fix a real issue as reported by sashiko.
 
-This uses a list kprobe_blacklist which is initialized in init_kprobes [2] >
-populate_kprobe_blacklist [3] > kprobe_add_ksym_blacklist [4].  It starts like
-this:
-
-	err = populate_kprobe_blacklist(__start_kprobe_blacklist,
-					__stop_kprobe_blacklist);
-
-If symbols are not registered with a size attribute the registration will not
-work correctly.  Blacklist checking will not work.
-
-If we look at our kernel binary we can see that memset, _syscall_call, etc
-are registed in this blacklist.  However, _syscall_call and memset have a size
-of 0. Registering it with kprobe_add_ksym_blacklist will likely not work.
-
-This is why we need SYM_CODE_START/SYM_CODE_END or something similar.
-
-    $ readelf -sW vmlinux | grep kprobe_blacklist
-      1912: c0c16dd8     8 OBJECT  LOCAL  DEFAULT    8 kprobe_blacklist
-     43341: c0132154    88 FUNC    WEAK   DEFAULT    1 arch_within_kprobe_blacklist
-     43752: c0cdf6f0     0 NOTYPE  GLOBAL DEFAULT   11 __stop_kprobe_blacklist
-     48130: c01321ac   400 FUNC    GLOBAL DEFAULT    1 within_kprobe_blacklist
-     55159: c0cdf5f0     0 NOTYPE  GLOBAL DEFAULT   11 __start_kprobe_blacklist
-     56666: c0cb00a0    36 FUNC    WEAK   DEFAULT   10 arch_populate_kprobe_blacklist
-
-    ## Dump the list contents of __start_kprobe_blacklist
-    $ readelf -x .init.data vmlinux | grep -A5 c0cdf5 | tail
-      0xc0cdf5b4 c0cdadd0 c0cdaddc c0cdade8 c0cdadf4 ................
-      0xc0cdf5c4 c0cdae00 c0cdae0c c0cdae18 c0cdae24 ...............$
-      0xc0cdf5d4 c0cdae30 c0cdae3c c0cdae48 c0cdae54 ...0...<...H...T
-      0xc0cdf5e4 c0cdae60 c0cdae6c 00000000 c0014ac0 ...`...l......J. <-- start
-      0xc0cdf5f4 c0014b70 c0017000 c0017180 c0017f7c ..Kp..p...q....|
-      0xc0cdf604 c0a38668 c0a3869c c0a386bc c0a386c8 ...h............
-      0xc0cdf614 c0a386e4 c0a386e8 c0a386f4 c0a38744 ...............D
-      0xc0cdf624 c0a3879c c0a387c4 c0a387d4 c0a38868 ...............h
-      0xc0cdf634 c0a3932c c0a3932c c0a39348 c001b130 ...,...,...H...0
-      0xc0cdf644 c001ac5c c001afb0 c001aeac c001ad00 ...\............
-
-    ## Check a few symbols
-    $ readelf -sW vmlinux | grep c0a386c8
-     10568: c0a386c8     0 NOTYPE  LOCAL  DEFAULT    1 _syscall_call
-    $ readelf -sW vmlinux | grep c0014ac0
-     52728: c0014ac0     0 FUNC    GLOBAL DEFAULT    1 memset
-    $ readelf -sW vmlinux | grep c0017000
-     39750: c0017000   384 FUNC    GLOBAL DEFAULT    1 simulate_branch
-
--Stafford
-
-[1] https://elixir.bootlin.com/linux/v7.3.1/source/kernel/kprobes.c#L1472-L1490
-[2] https://elixir.bootlin.com/linux/v7.3.1/source/kernel/kprobes.c#L2770-L2771
-[3] https://elixir.bootlin.com/linux/v7.3.1/source/kernel/kprobes.c#L2582-L2609
-[4] https://elixir.bootlin.com/linux/v7.3.1/source/kernel/kprobes.c#L2511-L2529
+@Levi, can you identify the correct Fixes: tag?
 
 
+"On arm64 with CONFIG_PGTABLE_LEVELS=3 (CONFIG_ARM64_4K_PAGES=y and
+CONFIG_ARM64_VA_BITS_39=y), gup_fast_pud_range() passes a stack pointer as
+pudp to gup_fast_pud_leaf(), turning the post-pinning PUD revalidation
+check into a no-op.
+arch/arm64/include/asm/pgtable.h defines pud_offset_lockless() only when
+CONFIG_PGTABLE_LEVELS > 3 and lacks a folded override matching
+p4d_offset_lockless_folded().  When CONFIG_PGTABLE_LEVELS is 3,
+pud_offset_lockless(p4dp, p4d, addr) falls back to the generic
+pud_offset(&(p4d), addr), which under <asm-generic/pgtable-nopud.h>
+evaluates to (pud_t *)&p4d: the address of the local p4d variable on the
+stack of gup_fast_pud_range() rather than the live page table entry.
+CPU0                                  CPU1
+gup_fast_pud_range()
+  pudp = pud_offset_lockless(p4dp, p4d, addr)
+    /* pudp = (pud_t *)&p4d */
+  pud = pudp_get(pudp)
+  gup_fast_pud_leaf(pud, pudp, ...)
+                                      munmap() / mprotect()
+                                        /* zaps or write-protects
+                                           live PUD entry */
+    folio = try_grab_folio_fast(...)
+    pud_val(orig) != pud_val(pudp_get(pudp))
+      /* reads stack p4d; always false */
+When lockless fast GUP on a 1GB PUD leaf mapping (such as a 1GB HugeTLB or
+DAX PUD page) races with munmap(), mprotect(), COW fork() or
+__split_huge_pud(), gup_fast_pud_leaf() re-reads the unchanged stack copy
+instead of the live entry and fails to detect that the PUD changed before
+try_grab_folio_fast() acquired the pin.  Callers can then retain pins on
+or write to an unmapped or write-protected 1GB folio, causing memory or
+data corruption."
+
+-- 
+Cheers,
+
+David
