@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144944;
-	b=XVaCgb5J3sK2zDkkKenXg1S6rGmPHvo2rfTMH3eP4IVMp3EbPmHkok4GCcjkl8UrtBIx
-	 vfBurWr5CVzd6WTnCUyJpwDQYk14BJNKMpqyd1A4ZnzJFwTs1+UmEQDY9AF5VUOb8xbf6
-	 xjEhAHH7VnktLW01msa0n3bU5A447jGxTi8/5iW+Bg8de5UEWhxBg6OTOwHrufKoFBOCk
-	 Dh3FSCEXpzWguOwPSne0jz69XphEo9guvll/s0nOgVIVpMuxyk0lAZDnIaJUMt1AvKxS+
-	 +Z1slIerhpCT1CZ3zB1D+tjEQVB7nklchrRDBiSUhSxp9k7GnZScMSpfYnESbZymNqw==
+	t=1796144951;
+	b=Hvz7afq5Hh+I9ToUUcTMRQOHy7/1BNWrzEGlm7E1u1GSpyeECyPmcR+/C5U+TL54IsXX
+	 bALhDLawc9DLjJKY1Epzu+w2CvXMxX5D24pRnCHKXFyOMLqJaz2yzqfOUlGNZa02RCp4r
+	 dOKcjl+a+WOyYleOcuApZKipQ/ZIDDtnxPGKljv4ejsb9HiKktckVlDpQS38CSbI1avVM
+	 QVcige9cnSnK8uo4rmGKWppxx3Qbu4fADkPR4U3iy8o8gDYvc12qPutMqzRO8TGEnjCoe
+	 0HHNMHrm+6mQGC1eRVikuQpA6H9sqTnbHn+wwANaS3kEy3//xfG8RJ5+WkxTKZNEGtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144951;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=NVu+WJswwHFMQ6+1XR3rGo1PgQT2QhprI4uArj2uxzM=;
-	b=xHkzGOMQR8TX0hxlY5Tq7V0h9VKQT+D12WH7qbV49Z0keOLmG9Gl/DWcEGq1CId4o5lg
-	 XuXXr2YIj8sI14LVw/eNFuvKdxVn+mRaBo2/IIqwwQ3E8rkF0YbQJSbBoNQZc2ZLWSdpx
-	 E30j1cGM1ijEgylKD/Z9/HLLWaOay0y56iSCGpHLUJz0uU2ey6zAyTFiRVC3QhaSWsIUw
-	 apTLxOWSHC8H8aGepq1+y7Eu6uRhlkJPv6h6/USgPHEy4aB5s6nZWfElq5mzWP73nUWDQ
-	 B2nTZABow4YJ3uW7w2zOzta/SfshqfCQvSxyArcqEj1wCJqffeSmm0+siEZf9mSQm/g==
+	bh=HsDYLHi1tZqRjejM2fNtsFYzLDJxyYAJB5m6PPvD5a8=;
+	b=yHzQffgERXKlokWE+NzMyHlp3FDwk9VMGsVewu10QsQraTbTdLM3tNDa1kWeCHMFEsCm
+	 BLYV1QwcStioEXGFBki0cNUpTObG7BpdRxSjs2M3h1tLcev2PbWJvEPjxVqgaCsiSf0xx
+	 pUQ8ZeoVresuBwP+oEPEoZABA1q+8yX//qF2bmCk2CeAVzxPNjTV9TJDLAw7+8mUnj3Nu
+	 Yz8m9JKQ1jDHMUiT88WVsHJoDXu28h9qNFPEavLIkFn99s9jDykvEDrqfQV+d32e4WaxH
+	 mfNkV33nh5JARoWVwj0qHY869/AFaZskMh6gP1K1pa3pypoT17nh45Tmx5mSK/MNLow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TKUOEgMe;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=K5R+t9TV;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C959A606A692;
-	Tue,  1 Dec 2026 17:09:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C959A606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 925DB606A69F;
+	Tue,  1 Dec 2026 17:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 925DB606A69F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=TKUOEgMe
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=K5R+t9TV
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 914A21BCA;
-	Tue,  1 Dec 2026 09:09:00 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 346BD1A9A;
+	Tue,  1 Dec 2026 09:09:07 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 137963F7D8;
-	Tue,  1 Dec 2026 09:08:56 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id AC0013F7D8;
+	Tue,  1 Dec 2026 09:09:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144943; bh=UonsUyHHY7j+8g5NxSBkP+8/Mnkkgl6e1InbEhRzgm0=;
+	t=1796144950; bh=HeI9P3f82ozXELFXeHQh+VkumHvB5kuXz049f/pFEWo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=TKUOEgMejhfyp/lsDw2RM4nVT1pqIrVHT2Th6n7RnCSn5wk/sVYpg7MQktRtWS9we
-	 A0xUiC05mqGRm3niQRkgbvOE4ru0WmPStYYgiZxO6HW2qDhZbSQd5iF/7xStZtFF6v
-	 DAZH1fKlkyKI+xofqC5uD3JygMqNHPZUUBRKkvWM=
+	b=K5R+t9TVeSjdkxRWFdr7DgAOmCaRVLWlAtswJryA4wwlHpi8Tt6lctcefKSewKKP2
+	 tdqlCzVf1DqY+vVE6P8G/UQAYNY+jYwgS4LQtpAjwOK4ey46EYuFtXtafddhv7B1SI
+	 4gL3NIAkQnji6fxt/4vn13SciGkrSXI3f5yIYpvU=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:17 +0000
-Subject: [PATCH v4 15/20] openrisc: mm: drop __pmd_offset()
+Date: Tue, 01 Dec 2026 17:07:18 +0000
+Subject: [PATCH v4 16/20] mm/pgtable: optimize pmdp_get() and friends for
+ folded pagetable levels
 X-Mailing-List: linux-openrisc@vger.kernel.org
 List-Id: <linux-openrisc.vger.kernel.org>
 List-Post: <mailto:linux-openrisc@vger.kernel.org>
@@ -57,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-15-9dec1da6a49a@arm.com>
+Message-Id: <20261201-dummy_ptxp3-v4-16-9dec1da6a49a@arm.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -90,46 +91,160 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
  linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1026; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=SoGufEoUfWpHm7STbWU0raxpcvUQp4m2f14PoiVtw1Y=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7BHf5rFPjBJEprL5PNwuBQNJW6IrFAnA6cI
- VZYSJ5y8+qJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wQAKCRBt1cPRWsUx
- M3y2C/0dPDd0sqv5qXafNXkXOlENHRMWf1r9hgjwfnz0Z9Z54rrxMVkuoFlKvw2BS/VtQ8Xm4qU
- FDc3DWU7WPzpPtSfzXuGwkNTL8KUsfGvz1DAjlrEDeA31hrqEA77rBnJVXjYOYrgt1mfDYgQQCI
- AFSDspTgnlXotrH8KDgLLvnqk3/jI98DZq2rPFwIOSf36Al7lki0ZIB7uc16B5gC3SyduydrPuu
- yuDFw4sAsrv+CooyCHN2D6u+x11ee5LOqaM8JhnDWJid0/ZHy2lTV8XfglBdA08vKgrf79i8JVC
- nSI9D0zIFWKDbkByGqsu0waA9e01ZyoznqI6AKAxPmT/+D1Jh7Jz8Zs0YdhqsH0agbhN+E0IZS8
- OzSEUBkqutEWM6nDnmAu+bcEuypGIvXyg6YN6GvSAZHKgcpl5osa5A3Ih0JAlzXdpDSwoTQUoH0
- BP5HI7HjGmkCkW4cuhzZ8iFsEpo709oVuI+aG7aVt2UeQaRfc8UUZuGAsPGaMv6WeceVc=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5436; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=+i/YoqQM1mfROXa3WNWRvjaj3rJ2tocKlHzdTl3FAxg=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7BuwSnD2l7Kz3YfeFeU7IWkH14U/6XLJM60
+ dRfhpQyVs6JAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wQAKCRBt1cPRWsUx
+ MwS6C/9j9pQwglxcvY4pyRAuTUW2nD2+YRBG5M5X9QWphfQnqjheTcaizRSfjIMdUTUGC9T0Wpc
+ UVIZAa1kwPjOROJFod+1/xzI6MkOoUxIQPlpMe4Mn92zyDW+PL6dFMaSuLXibDM+TLwP0Gt5kwi
+ jx3iVQp7UfRascT5t3i25AVbi0ucw1WFxpiNiQcJRxpKqaMhexXiX68EJyArtyCz9Mhr+IRDIMb
+ MwcCnRSs/FFE2pP9zMnQiqQ3T1QcRQxqYv8EhtJzDlFm1sAuyUvYoHB3h30zPbuOoJms5rvc0nT
+ IBcWN0KJdFFTtImMkof6iEEamLe/klOlwwSVQYY7mOLcgdKO33foDcCfV6Gtlv2FODt0R5oFgP1
+ GKW6qf5nAV5olODYUbBWYGKbQKsatt7iwrK7bWcM+tQz8EHvhNYucnLR7bZzV3997LY7lLNwDIp
+ iS6sJ/JhfkQlDS+WwQAlzmJ2wYsAs7LYoI/ght1/pfWVALucMaKQ5KI2xdTn/NufmqgYQ=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-The macro is unused, and will collide with a folded page table helper.
-Let's just remove it.
+Using pmdp_get() and friends in common code on a kernel config with
+folded page tables is suboptimal: they default to a READ_ONCE(), forcing
+the compiler to actually read that value even though it will not actually
+be used afterwards.
+
+This was recently reported by Christophe Leroy [1] and block conversion
+of more common code to pmdp_get() and friends.
+
+(using pgdp_get() as one example)
+
+Most of the code ignores the result from pgdp_get() on configs with
+folded page tables entirely, as it's hardcoded:
+
+        pgd_present()==1 && pgd_leaf()==false
+
+Common code will just treat it as a "this is a page table" and call
+p4d_offset() or p4d_offset_lockless() for the next lower level, where
+the obtained pgdp_get() result is ignored entirely.
+
+So, return a dummy value and avoid any memory reads.
+
+There is a catch, though:
+
+1) If code calls pgd_val() and somehow relies on the data, it would now
+   see dummy values. The code really must be aware of folded page table
+   levels. Fortunately, code usually ignores pgd_val() completely for
+   page tables (with ptdump being one exception when calculating
+   effective permissions). it's checked + fixed the x86 ptdump mechanism.
+
+2) If code passes the pgd_t to a function that would work on the result,
+   it would now see dummy values. The only concern is really passing
+   the pgd_t on the stack as a pointer to p4d_offset(). Most code that
+   would do that, should actually use p4d_offset_lockless(), which
+   handles this properly. it's checked + fixed problematic instances.
+
+3) Calling set_pgd() / pgd_page() / pgd_page_vaddr() with a pgd_t obtained through
+   pgdp_get(). There was once such case in riscv code with set_pgd(), which
+   is fixed.
+
+As an example, this is the generated code for perf_get_page_size() with
+PGTABLE_LEVELS=3 on arm64:
+
+Before:
+00000000000052a0 <perf_get_page_size>:
+    ...
+    52dc: d53b4234      mrs     x20, DAIF
+    52e0: d50343df      msr     DAIFSet, #0x3
+    ...
+    52fc: d35e9a69      ubfx    x9, x19, #30, #9        /* pud_offset_lockless() */
+    5300: f9403508      ldr     x8, [x8, #0x68]
+    5304: f869790a      ldr     x10, [x8, x9, lsl #3]   /* pudp_get() */
+    5308: f90007ea      str     x10, [sp, #0x8]
+    530c: f8697908      ldr     x8, [x8, x9, lsl #3]    /* pudp_get() */
+    ...
+    5360: 90000009      adrp    x9, 0x5000 <perf_prepare_sample+0x548>
+    5364: 92746908      and     x8, x8, #0x7ffffff000
+    5368: d3557675      ubfx    x21, x19, #21, #9       /* pmd_offset_lockless() */
+    ...
+    5394: f8757ac8      ldr     x8, [x22, x21, lsl #3]  /* pmdp_get() */
+
+After:
+0000000000052a0 <perf_get_page_size>:
+    ...
+    52dc: d53b4234      mrs     x20, DAIF
+    52e0: d50343df      msr     DAIFSet, #0x3
+    ...                                                 /* no pud_offset_lockless() and pudp_get() */
+    5318: 90000009      adrp    x9, 0x5000 <perf_prepare_sample+0x548>
+    531c: 92746908      and     x8, x8, #0x7ffffff000
+    5320: d3557675      ubfx    x21, x19, #21, #9       /* pmd_offset_lockless() */
+    ...
+    5334: f8757ac8      ldr     x8, [x22, x21, lsl #3]  /* pmdp_get() */
 
 Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
 Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- arch/openrisc/include/asm/pgtable.h | 3 ---
- 1 file changed, 3 deletions(-)
+ include/asm-generic/pgtable-nop4d.h | 8 ++++++++
+ include/asm-generic/pgtable-nopmd.h | 8 ++++++++
+ include/asm-generic/pgtable-nopud.h | 8 ++++++++
+ 3 files changed, 24 insertions(+)
 
-diff --git a/arch/openrisc/include/asm/pgtable.h b/arch/openrisc/include/asm/pgtable.h
-index 13afcc0bd8631..7fceed641610c 100644
---- a/arch/openrisc/include/asm/pgtable.h
-+++ b/arch/openrisc/include/asm/pgtable.h
-@@ -331,9 +331,6 @@ static inline unsigned long pmd_page_vaddr(pmd_t pmd)
- 	return ((unsigned long) __va(pmd_val(pmd) & PAGE_MASK));
- }
+diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
+index 2613d56a63cf3..62dfd4920b19f 100644
+--- a/include/asm-generic/pgtable-nop4d.h
++++ b/include/asm-generic/pgtable-nop4d.h
+@@ -33,6 +33,14 @@ static inline bool pgd_leaf(pgd_t pgd)		{ return false; }
+  */
+ #define set_pgd(pgdptr, pgdval)	set_p4d((p4d_t *)(pgdptr), (p4d_t) { pgdval })
  
--#define __pmd_offset(address) \
--	(((address) >> PMD_SHIFT) & (PTRS_PER_PMD-1))
--
- #define PFN_PTE_SHIFT		PAGE_SHIFT
- #define pte_pfn(x)		((unsigned long)(((x).pte)) >> PAGE_SHIFT)
- #define pfn_pte(pfn, prot)  __pte((((pfn) << PAGE_SHIFT)) | pgprot_val(prot))
++static inline pgd_t pgdp_get(const pgd_t *pgdp)
++{
++	pgd_t dummy = { 0 };
++
++	return dummy;
++}
++#define pgdp_get pgdp_get
++
+ static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
+ {
+ 	return (p4d_t *)pgd;
+diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
+index 1dd5b165234be..ae636260a2d16 100644
+--- a/include/asm-generic/pgtable-nopmd.h
++++ b/include/asm-generic/pgtable-nopmd.h
+@@ -43,6 +43,14 @@ static inline void pud_clear(pud_t *pud)	{ }
+  */
+ #define set_pud(pudptr, pudval)			set_pmd((pmd_t *)(pudptr), (pmd_t) { pudval })
+ 
++static inline pud_t pudp_get(const pud_t *pudp)
++{
++	pud_t dummy = { 0 };
++
++	return dummy;
++}
++#define pudp_get pudp_get
++
+ static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
+ {
+ 	return (pmd_t *)pud;
+diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
+index 9e63e4c96f720..a309434e2c006 100644
+--- a/include/asm-generic/pgtable-nopud.h
++++ b/include/asm-generic/pgtable-nopud.h
+@@ -40,6 +40,14 @@ static inline bool p4d_leaf(p4d_t p4d)		{ return false; }
+  */
+ #define set_p4d(p4dptr, p4dval)	set_pud((pud_t *)(p4dptr), (pud_t) { p4dval })
+ 
++static inline p4d_t p4dp_get(const p4d_t *p4dp)
++{
++	p4d_t dummy = { 0 };
++
++	return dummy;
++}
++#define p4dp_get p4dp_get
++
+ static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
+ {
+ 	return (pud_t *)p4d;
 
 -- 
 2.43.0
