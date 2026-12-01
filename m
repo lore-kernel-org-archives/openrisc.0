@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796144957;
-	b=rBLLxL1QnZ0rAt/Vx4hU+rUVfzglJ02Iy75iXymayOOasozoDY5rxPqQwebAxuwzHxpM
-	 DcLrkauTrYRVV4yRV8rmbUDuLTw0LrV54kG8CNADodbpYORsZuWciVmJ3z/DA5yIZO5sr
-	 6w4o0K27qqonGB8DCdlJkUfHKY6qEn6VkSMgi8xSIsvUfM/NamR0fXKdI+toS1/T/5Mcl
-	 QrfWn2dglUwKgdUooGgo8PFrCKdNwJzgQd9WD0ZPtJJBpYtNoUuohFYt3YmqK+FO8rtut
-	 wPhG+eqmfH0UtQJFHC8xntanRpwAAd7qWh3jeqDuUmFvQOvPpJWqTdkb1GM1xp7AF2A==
+	t=1796144964;
+	b=4GHOHOYqFc3F4Os8X7+KTvGHm7/FsCzgfnwbFWDMRfpXcRjNN0pQ7WOMI+vl7m54CdsW
+	 D8L/Bj/FTbtre2zQMjI5Y6q2hT0VIyqgf1qhWPIFMLGMGjqMwME1tOOdx5rGLHCA88OQI
+	 64Lmo0oL4APCJ842g+fssvM08JIBCdGjgaXqo13fyXSwH9do8Q2hTZPdovWV2PSCFkdLY
+	 TlItAKsCWHkZCtOVUT7xXPpWfbS7vqCaqUqY8ORyXjNpJdg5dI205QZ1CnpFCiON2vs0Y
+	 3GY3F7a5gpEq/FcNa+5sWk7AyF/B+qrJgQmrJ08sxlhO4tWQ/Z0Ww2ZXMAz88FNDWWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796144957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796144964;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=qDYPyXdaWa7rpn+OyiioRGttsVws3f+PLIF0ftwL0ug=;
-	b=zdlYR1NjNKfhifxjgPH+MHbuQm8GO7qiyiMSkFuG1QigOHjpmqk0zdTrdAL1yV+4Wgag
-	 K/Ge920YOzZmk/+1tADvFRraNDXGd15P3wNZh380Nl+bwNS8uHutq3WPXmsk9ldSO+bMr
-	 /H/rakhp39cdSOU2ZRYzHaADJnPaykMDuNGDZqrf/GN0uDknq1H+vLvdkLCr5qq5KJI75
-	 +An8lUGShVjaS+7l+X3Dvvh1RHmnrCMskLgUjsSWiosCb6xdtSV8rmahRfPy+SrEsJFF/
-	 fgTJatgI2JuShEnLg/8Ocmh0K8PlVSBrjsBpaNou14g3OcqV922/U8UExFjSSplOPVw==
+	bh=w6Q5hOLXVjxeRbYqCU5SE+51fGuPFXOOhHvHmbpNXHo=;
+	b=GNfhEsQSP/xTQ8Nv1O0rbWIUm0TtkuVCMlx9ahvRvRun7xni/CxUpCO3DD40pi1QJcaR
+	 JPmdnWRzDiQu6MSF6PRIITgsKwMq2Sb2TJj86Lk0FFuVPxY9BmRWmy2pc62t8cs8DJ0o1
+	 Wa5vzAwRz2smOK6//G93G+42MdykgHcIuz6TPAgGcxaxQSung7ZPKmoYD2Rr+7xnaK+Zf
+	 ZJApHr8qY0NU294ReKmZohU1BuiyUPoTA8Vh3TgzgN8zs707veQi4snr+hL20J1kA3UsH
+	 At3rljIJz6jKR4rBWl8bPevXioG3qIBeSfZojyHdypgQFCXHLjaH5k27PDu/WIK+Grg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jjJH1EDG;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vbTHIv5F;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 06282606A687;
-	Tue,  1 Dec 2026 17:09:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06282606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BFA34606A31A;
+	Tue,  1 Dec 2026 17:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFA34606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jjJH1EDG
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vbTHIv5F
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CA9E11BC0;
-	Tue,  1 Dec 2026 09:09:13 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8D5E81BB2;
+	Tue,  1 Dec 2026 09:09:20 -0800 (PST)
 Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 502393F7D8;
-	Tue,  1 Dec 2026 09:09:10 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E85833F8C6;
+	Tue,  1 Dec 2026 09:09:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796144956; bh=+KBaR9xdH42kwtvoV9c1J5cCqIDm9424w/5ZdQUaAzU=;
+	t=1796144963; bh=NWLpvYTeGOaqDuEEEml7I9m6/P8Ggb8cvIFClENirok=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=jjJH1EDGz8wrTUmOXDUqfLDW2I4mjyuAsE0e/eWDFUB3TCXpb1U3/BG2M0pzSFxuW
-	 DljMX9vMsx/F232nwemp96NETn3RmV7X61aXKlJ/R7cOe3Xe0+Z5qg+NjV19jKsGCB
-	 sZRNjJN3smidzqe3vX3HCMRIaibiqN0P1hLuqZhM=
+	b=vbTHIv5FxPmmR3w8p+hzLZl0+P+8v9ozcPl9Q76AZa4KkSMGuiDcqFVcwWMfG9f6J
+	 46nYxEgI2J5TPWlLICCDFZjh0OnmLbz9pPvkjlgEiHTPalJgXVmT1pUSDC9jkdqqG5
+	 hjfeoQpY3+VWIoQwmwDfqsQ5ayYkec5qsgP+HDoo=
 From: Yeoreum Yun <yeoreum.yun@arm.com>
-Date: Tue, 01 Dec 2026 17:07:19 +0000
-Subject: [PATCH v4 17/20] mm/pgtable: catch abuse of folded dummy
- pgd_t/p4d_t/pud_t
+Date: Tue, 01 Dec 2026 17:07:20 +0000
+Subject: [PATCH v4 18/20] mm/pgtable: disallow pXd_page() and friends with
+ folded dummy values
 X-Mailing-List: linux-openrisc@vger.kernel.org
 List-Id: <linux-openrisc.vger.kernel.org>
 List-Post: <mailto:linux-openrisc@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-dummy_ptxp3-v4-17-9dec1da6a49a@arm.com>
+Message-Id: <20261201-dummy_ptxp3-v4-18-9dec1da6a49a@arm.com>
 References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
 To: Russell King <linux@armlinux.org.uk>, 
@@ -89,166 +89,102 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  loongarch@lists.linux.dev, linux-mips@vger.kernel.org, 
  linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org, 
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org, 
- linux-openrisc@vger.kernel.org, Muhammad Usama Anjum <usama.anjum@arm.com>
+ linux-openrisc@vger.kernel.org, Yeoreum Yun <yeoreum.yun@arm.com>, 
+ Muhammad Usama Anjum <usama.anjum@arm.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4817; i=yeoreum.yun@arm.com;
- h=from:subject:message-id; bh=SHhiXKXLLkLkt0HUYzwHQ/SSdTnePqn+kUp5/k8KuOo=;
- b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7Cb4k3PtYzMTw5k+OXYOcMskuHrnd3uCtv5
- aAOaB3/gWmJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wgAKCRBt1cPRWsUx
- M9rxC/wOm8X6gmAb5thJDS+NCuZ3vBnDEAOrAPpiYF5KIKTk3k1C+DK/Bdns/zwcznixv/UHEpO
- 62PoKlGmzTLxwkaErHtQdU5ARQbw6jIFOCFxfcWhGCdEEA9RPhaYFUUBiMZLEXNtK7ErxFzPqSk
- Nm9+RVOA5rAlfeZLL0rDVLxl4PPVgG5KgDaECirNppf+uNcswfmdMMM7qKwkz6QJsR1c7P12uDr
- rya8qrCLXZOFq1gmjCHFDtuu/pQaYF42yf5F3YVGhfx1cuuwbN42jELw+4OzChicUBQ+s8raMNt
- UwDiKclIJVrap1pF5GRCRe4meMQE0KETWgu4zuW3la3VS6DOm7FchBGP0PFz2PPYmP0T1bhOwEQ
- U3Zdt9EcVvy91+3QjahIe9A6D3CQE5cPdrEkg2HP3rFfrNeDKIThQM251hvh7gRB9VA/ATRFktZ
- bZPtt8yaU1DGZ665Yt/qIIUeq7T9k/fWv3P1NinGlg0diV9U7E9+AQgDL2yIXuqZvJDuo=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3413; i=yeoreum.yun@arm.com;
+ h=from:subject:message-id; bh=X0YASUP0SPMteJF6vN5HvlysY2bkfoT0lSM9IpNVM8A=;
+ b=owEB7QES/pANAwAKAW3Vw9FaxTEzAcsmYgBrDv7CWWk48zqBj7xLKWFuqr1N2RpK1gy9i0n/z
+ XaPaNWySWuJAbMEAAEKAB0WIQQtg+CS3QUzuFh1pJ1t1cPRWsUxMwUCaw7+wgAKCRBt1cPRWsUx
+ M0XRDAC+YFwWIKHpLWRvo6FnE7G1zbmChVRe/PfTIPTOtuN3SU/jgytHTEeCA6zPGglCQ/A9CZd
+ Hcb2YWVbQvRDQB4dnw6R683y5eHiMMvQkrhHErkldEaqWqmZDDBiEAXN/FJZsy2smJ4tlqzWYUd
+ YpOEjrXFiKaSeFQFrpFniDtJxKV0TBs3P6aUM764cP4E+U0iaJs90v5oNyC8Q9yVJqBaIlbWx6S
+ AiqUHsDN2Av5oVWmzRL9iDmEVFheM2G2m9bjBTPBsh77OWJlOXLO2zeIaxfbEv/eIvGroerClEP
+ iEet0uqKwSCN4+PjMfsgxNdJry+J7Glm/+8JFahhm/ots5IEX0Y4b0PZAQ/Tr2amXLpqnD5eq0N
+ Yuid53AS+Jk3VpaOA6yI2QZDX6I4CnAjradEWkrlLCgvbuSFu9ae4mcQ0SxSPRwhijCR9mkPZAd
+ Gsmv/a5JEnJ4qQXgtHeNDTvjZRzml4yBk/On2YH/vyu61Q6IGfUhNdeHL6T2gnYMRWGF8=
 X-Developer-Key: i=yeoreum.yun@arm.com; a=openpgp;
  fpr=2D83E092DD0533B85875A49D6DD5C3D15AC53133
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-Catch and prevent all abuse with dummy values on the stack
-similar to:
+These helpers silently fall back to the folded helpers. With e.g., pgdp_get()
+returning dummy values, pgd_page_vaddr(pgdp_get(pgdp)) will now behave
+differently than pgd_page_vaddr(*pgdp).
 
-	pud_t pud = pudp_get(pudp);
-	pmd_t *pmdp = pud_offset(&pud, addr);
-
-While this approach relies on the compiler propagating constants, it
-should catch most of the issues in practice. It would have caught all
-the issues were found through manual inspection.
-
-To avoid build issues particularly on x86, where pgd_val() might not be
-around in some inclusion paths, perform the new checks from wrapper
-macros.
+Disallow calling (pgd|p4d|pud)_page() entirely, and catch when passing a
+dummy value to pgd_page_vaddr() and (p4d|pud)_pgtable().
+This will catch most abuse of dummy pXd values at compile time --
+so far there were none, and it better stay that way.
 
 Link: [1] https://lore.kernel.org/all/0019d675-ce3d-4a5c-89ed-f126c45145c9@kernel.org/
+Co-developed-by: Yeoreum Yun <yeoreum.yun@arm.com>
 Tested-by: Muhammad Usama Anjum <usama.anjum@arm.com>
+Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- include/asm-generic/pgtable-nop4d.h | 21 +++++++++++++++++----
- include/asm-generic/pgtable-nopmd.h | 22 +++++++++++++++++-----
- include/asm-generic/pgtable-nopud.h | 22 +++++++++++++++++-----
- 3 files changed, 51 insertions(+), 14 deletions(-)
+ include/asm-generic/pgtable-nop4d.h | 8 ++++++--
+ include/asm-generic/pgtable-nopmd.h | 8 ++++++--
+ include/asm-generic/pgtable-nopud.h | 8 ++++++--
+ 3 files changed, 18 insertions(+), 6 deletions(-)
 
 diff --git a/include/asm-generic/pgtable-nop4d.h b/include/asm-generic/pgtable-nop4d.h
-index 62dfd4920b19f..2d84fb1cdf3ae 100644
+index 2d84fb1cdf3ae..1c076c4dbca0b 100644
 --- a/include/asm-generic/pgtable-nop4d.h
 +++ b/include/asm-generic/pgtable-nop4d.h
-@@ -41,17 +41,30 @@ static inline pgd_t pgdp_get(const pgd_t *pgdp)
- }
- #define pgdp_get pgdp_get
- 
--static inline p4d_t *p4d_offset(pgd_t *pgd, unsigned long address)
-+#define pgd_check_dummy(pgd) BUILD_BUG_ON(__builtin_constant_p(pgd_val(pgd)))
-+
-+static __always_inline p4d_t *__p4d_offset(pgd_t *pgdp, unsigned long address)
- {
--	return (p4d_t *)pgd;
-+	return (p4d_t *)pgdp;
- }
- 
--static inline p4d_t *p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
-+#define p4d_offset(pgdp, address)					\
-+({									\
-+	pgd_check_dummy(*(pgdp));					\
-+	__p4d_offset(pgdp, address);					\
-+})
-+
-+static __always_inline p4d_t *__p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
- 		unsigned long address)
- {
- 	return (p4d_t *)pgdp;
- }
--#define p4d_offset_lockless p4d_offset_lockless
-+
-+#define p4d_offset_lockless(pgdp, pgd, address)				\
-+({									\
-+	pgd_check_dummy(*(pgdp));					\
-+	__p4d_offset_lockless(pgdp, pgd, address);			\
-+})
- 
+@@ -69,8 +69,12 @@ static __always_inline p4d_t *__p4d_offset_lockless(pgd_t *pgdp, pgd_t pgd,
  #define p4d_val(x)				(pgd_val((x).pgd))
  #define __p4d(x)				((p4d_t) { __pgd(x) })
+ 
+-#define pgd_page(pgd)				(p4d_page((p4d_t){ pgd }))
+-#define pgd_page_vaddr(pgd)			((unsigned long)(p4d_pgtable((p4d_t){ pgd })))
++#define pgd_page(pgd)				({ BUILD_BUG(); (struct page *)NULL; })
++#define pgd_page_vaddr(pgd)						\
++({									\
++	pgd_check_dummy(pgd);						\
++	(unsigned long)p4d_pgtable((p4d_t) { pgd });			\
++})
+ 
+ /*
+  * allocating and freeing a p4d is trivial: the 1-entry p4d is
 diff --git a/include/asm-generic/pgtable-nopmd.h b/include/asm-generic/pgtable-nopmd.h
-index ae636260a2d16..03f19dfa8e1f3 100644
+index 03f19dfa8e1f3..f3979cd878bd4 100644
 --- a/include/asm-generic/pgtable-nopmd.h
 +++ b/include/asm-generic/pgtable-nopmd.h
-@@ -51,18 +51,30 @@ static inline pud_t pudp_get(const pud_t *pudp)
- }
- #define pudp_get pudp_get
- 
--static inline pmd_t * pmd_offset(pud_t * pud, unsigned long address)
-+#define pud_check_dummy(pud) BUILD_BUG_ON(__builtin_constant_p(pud_val(pud)))
-+
-+static __always_inline pmd_t *__pmd_offset(pud_t *pudp, unsigned long address)
- {
--	return (pmd_t *)pud;
-+	return (pmd_t *)pudp;
- }
--#define pmd_offset pmd_offset
- 
--static inline pmd_t *pmd_offset_lockless(pud_t *pudp, pud_t pud,
-+#define pmd_offset(pudp, address)					\
-+({									\
-+	pud_check_dummy(*(pudp));					\
-+	__pmd_offset(pudp, address);					\
-+})
-+
-+static __always_inline pmd_t *__pmd_offset_lockless(pud_t *pudp, pud_t pud,
- 		unsigned long address)
- {
- 	return (pmd_t *)pudp;
- }
--#define pmd_offset_lockless pmd_offset_lockless
-+
-+#define pmd_offset_lockless(pudp, pud, address)				\
-+({									\
-+	pud_check_dummy(*(pudp));					\
-+	__pmd_offset_lockless(pudp, pud, address);			\
-+})
- 
+@@ -79,8 +79,12 @@ static __always_inline pmd_t *__pmd_offset_lockless(pud_t *pudp, pud_t pud,
  #define pmd_val(x)				(pud_val((x).pud))
  #define __pmd(x)				((pmd_t) { __pud(x) } )
+ 
+-#define pud_page(pud)				(pmd_page((pmd_t){ pud }))
+-#define pud_pgtable(pud)			((pmd_t *)(pmd_page_vaddr((pmd_t){ pud })))
++#define pud_page(pud)				({ BUILD_BUG(); (struct page *)NULL; })
++#define pud_pgtable(pud)						\
++({									\
++	pud_check_dummy(pud);						\
++	((pmd_t *)(pmd_page_vaddr((pmd_t) { pud })));			\
++})
+ 
+ /*
+  * allocating and freeing a pmd is trivial: the 1-entry pmd is
 diff --git a/include/asm-generic/pgtable-nopud.h b/include/asm-generic/pgtable-nopud.h
-index a309434e2c006..1f81ade2c3d5b 100644
+index 1f81ade2c3d5b..1f89eddf56943 100644
 --- a/include/asm-generic/pgtable-nopud.h
 +++ b/include/asm-generic/pgtable-nopud.h
-@@ -48,18 +48,30 @@ static inline p4d_t p4dp_get(const p4d_t *p4dp)
- }
- #define p4dp_get p4dp_get
- 
--static inline pud_t *pud_offset(p4d_t *p4d, unsigned long address)
-+#define p4d_check_dummy(p4d) BUILD_BUG_ON(__builtin_constant_p(p4d_val(p4d)))
-+
-+static __always_inline pud_t *__pud_offset(p4d_t *p4dp, unsigned long address)
- {
--	return (pud_t *)p4d;
-+	return (pud_t *)p4dp;
- }
--#define pud_offset pud_offset
- 
--static inline pud_t *pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
-+#define pud_offset(p4dp, address)					\
-+({									\
-+	p4d_check_dummy(*(p4dp));					\
-+	__pud_offset(p4dp, address);					\
-+})
-+
-+static __always_inline pud_t *__pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
- 		unsigned long address)
- {
- 	return (pud_t *)p4dp;
- }
--#define pud_offset_lockless pud_offset_lockless
-+
-+#define pud_offset_lockless(p4dp, p4d, address)				\
-+({									\
-+	p4d_check_dummy(*(p4dp));					\
-+	__pud_offset_lockless(p4dp, p4d, address);			\
-+})
- 
+@@ -76,8 +76,12 @@ static __always_inline pud_t *__pud_offset_lockless(p4d_t *p4dp, p4d_t p4d,
  #define pud_val(x)				(p4d_val((x).p4d))
  #define __pud(x)				((pud_t) { __p4d(x) })
+ 
+-#define p4d_page(p4d)				(pud_page((pud_t){ p4d }))
+-#define p4d_pgtable(p4d)			((pud_t *)(pud_pgtable((pud_t){ p4d })))
++#define p4d_page(p4d)				({ BUILD_BUG(); (struct page *)NULL; })
++#define p4d_pgtable(p4d)						\
++({									\
++	p4d_check_dummy(p4d);						\
++	((pud_t *)(pud_pgtable((pud_t) { p4d })));			\
++})
+ 
+ /*
+  * allocating and freeing a pud is trivial: the 1-entry pud is
 
 -- 
 2.43.0
