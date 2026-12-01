@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796120163;
-	b=I26gglLMY9sjktCduZoZDYa1yg6DTszKqBk33BM7GVHO2r3BUF+iwAMInDJCOERjkOiw
-	 0zim02pgsiXDez7k/D5nq5dP81H1fMLdwxDlSsbJzy8aiORx3gnB8iQ1vF0f6NUpOTSlJ
-	 SNymAEUGy3jdmrlyKlg7QMskA1EkvO27B3lceMMFar9hm9/lImLskm7k7rPuObbJAzLaU
-	 9SwmeA2pgLuOjXgHTJXBIaC4jvWXHgJJJlyWYy1iJoP7uM0OvwPyWcb6PwY+795/EMgwK
-	 aDxsvL0kIC9n2C3BJrsUpwXFxPDuO0LdnLyu+CbvKzZMACB5c0cRhMsChKggIdJVvDg==
+	t=1796120715;
+	b=DtN7yUJlJvHWthBmsGz7nIzZJhCPSIVhFAYIToBTnUd2UdTSSmA3ff+6apmCum64Kh0i
+	 85rEF7KjtsG7qHSN5PXsqy43qwI1WF7Lq6l5FpAERXQ+ZLr3YHdFRq7Nx4/wi4jQ5UAnD
+	 Yd5pyhs0+pyovc4jjAfZ6nlQ1PohcSQ+4Ptgs4kC/t01ET04nePnaOR71UC9c/MjSPv2u
+	 xjLNsvkI8s/hE2qYOA7Mv8HJY+EwbHpkTCgfTWM3NT8Ymys06CLjaCHlZ2BtHjlQMTRA0
+	 Sq2VWSGN7JE3nusCCMjhVuXXuzTr3bojS4Tz9+3rRIjWOVvrHy38iQMg6m6Q+GR3szw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796120163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796120715;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=vONvuugebVp7X6rPcM92fcO62eROntGcyZ05xEDe2Fk=;
-	b=f4cfBtz+wCHo0St6jAwcRaAY0+lewnyEOZiHu8PUXCB6yfel0tQQq45Mz5Qn+oWdCPoT
-	 5xeKknisF0yRCjS1hXRlJJDLpJ6TymOrjsv1sc8xKHcAar4p7fYPd98LkdY0Ng8cTQ7XP
-	 6lh4qsm2SDi6Kp0oya0K1GTBz+HfEhnGMFbpn81E6DdHeQ2IlZHeZ2WYcVfn9erS4wqw8
-	 N5paMy3ugyTTkGmgGB7H+hBa4ld21Mvq14FJ1sA0Aidwt3RurI69Ip14UL7yL08Xtam1i
-	 n5fOVZyNN4O6ql002Cc1xY6rzSzJddN0K0/JYmRtuUGRhQKYZW39wT9sIJIy9GuMmzg==
+	bh=aaibx5SNI4QtF1PpvC7o79RAcj5fVBtxVnwowIWDd5w=;
+	b=kayizDqn/bfgWrlGPldxr9TsrHgQ2VXkFrlqXwgm2wrUkv/U4ZfJUY4e9SsON2h55acy
+	 WDBEh+imgYZNQKWxJRs0GoR+I7DsttTW1GtIAdEFKMDp4gYakL159/7mMougfuokiwRs7
+	 huNoeALnynteWxNgp2Y4sbmLC+1wc4zDR2gKIflC099dyt/EXvnpWceneD2F7xsZWpsa7
+	 ssfpDLqRK6S60FJ9+lUr1bCd1Tm6PKptWsXn1xfSZsq7i7A5rsLnneCSad9e0kTUsmk2K
+	 C4lIDDLn9wlVZiRc/EKeEAS7R/22f1qS0nw/Y3OXHCqhq1fq+noXkVmyp126G4Mv4dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN9eoFH+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F33B6I04;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B768606A325;
-	Tue,  1 Dec 2026 10:16:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAE9B606A32D;
+	Tue,  1 Dec 2026 10:25:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IN9eoFH+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDBCF1F00897;
-	Tue,  1 Dec 2026 10:15:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F33B6I04
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FBA01F008A0;
+	Tue,  1 Dec 2026 10:25:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796120162;
-	bh=vONvuugebVp7X6rPcM92fcO62eROntGcyZ05xEDe2Fk=;
+	s=k20260515; t=1796120715;
+	bh=aaibx5SNI4QtF1PpvC7o79RAcj5fVBtxVnwowIWDd5w=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=IN9eoFH+ssnnGDuaz2tLGEUFpqgWLmrRwvTTmmHpIv9usWtI6Y5YWnsriA74GBXbX
-	 jDAplb0NeOGn+E1xTL5jA659pe7YkR+XYXSGM3j1Jd3esKWZmMTCtv8Hfpa8aMNeZx
-	 lNEayFOC7vhGekL2HmnEkd09QtqcGU3qW5QLswM16BWJqfB+rTH/jrrDrDFzyCK6JC
-	 EGvWwR79eZS7KmAFKezRDTj2aG+g1UMLboKdzZZGPOOZ8Xnb5ovHzo23L6Jiq1QYwt
-	 HoQMqbXIYqT5Nx+KBGrA1gH/47OtvXnZMT2K3CZ5xxD8WjIgCX/bFtXHs88pxP9aVb
-	 4uvLGF7pZolig==
-Message-ID: <acea09c3-2f31-44d6-bd42-5a5acdce255a@kernel.org>
-Date: Tue, 1 Dec 2026 11:15:46 +0100
+	b=F33B6I04sPo+V6EGY9DY92wBvUF3ypJh7yS7onYr4QT5sIbHCrhXpAPrd13k7eXm2
+	 N2dwwAjl2PqKljgfXRKzPOTQ8iAZVBSiZfYrhtUevGslgwBDs5jA3zWP4jSAXg+3Z+
+	 PkMN8MaoY5JxX0j0qhpmBNDbgJM36Yxv70phmvHzY1cytLaME7A5WqwLzFaFe9SWpi
+	 7y9kpEOzqE2QjJKRnqVdAvFNiZCw0UbdhRez/PzkMLr29IGwKLYcCBHvp96eOcFYFD
+	 dz8joERcsK5cANQZPdM7XwzhWlu8AuM6XOD8pNNlRRO5YLqgywn1l6VDFhd6OZC36Q
+	 t8XmS9MFVLu6A==
+Message-ID: <c4cfeb12-d96c-4e91-b952-e6074d9163bc@kernel.org>
+Date: Tue, 1 Dec 2026 11:24:57 +0100
 X-Mailing-List: linux-openrisc@vger.kernel.org
 List-Id: <linux-openrisc.vger.kernel.org>
 List-Post: <mailto:linux-openrisc@vger.kernel.org>
@@ -52,11 +52,10 @@ List-Owner: <mailto:linux-openrisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v2 13/21] x86/mm: Introduce helper for checking
- direct map 1G page support
-To: Dave Hansen <dave.hansen@intel.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
- Russell King <linux@armlinux.org.uk>, Huacai Chen <chenhuacai@kernel.org>,
- WANG Xuerui <kernel@xen0n.name>,
+Subject: Re: [PATCH v3 00/20] mm: change behavior of pXdp_get()/pXd_page() in
+ compile-time folded pgtable
+To: Yeoreum Yun <yeoreum.yun@arm.com>, Russell King <linux@armlinux.org.uk>,
+ Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>,
  Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
  Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
  Arnd Bergmann <arnd@arndb.de>, Andrew Morton <akpm@linux-foundation.org>,
@@ -83,10 +82,9 @@ Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
  loongarch@lists.linux.dev, linux-mips@vger.kernel.org,
  linux-arch@vger.kernel.org, linux-mm@kvack.org, kvm@vger.kernel.org,
  kvm-riscv@lists.infradead.org, linux-riscv@lists.infradead.org,
- linux-openrisc@vger.kernel.org, Sohil Mehta <sohil.mehta@intel.com>
-References: <20261102-dummy_ptxp3-v2-0-78840b2ec73c@arm.com>
- <20261102-dummy_ptxp3-v2-13-78840b2ec73c@arm.com>
- <ce9dec8d-add9-497e-b5fb-047937fe1af8@intel.com>
+ linux-openrisc@vger.kernel.org, stable@vger.kernel.org,
+ Sohil Mehta <sohil.mehta@intel.com>
+References: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -133,26 +131,22 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <ce9dec8d-add9-497e-b5fb-047937fe1af8@intel.com>
+In-Reply-To: <20261130-dummy_ptxp3-v3-0-456081a8ed0e@arm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 11/30/26 18:05, Dave Hansen wrote:
-> On 11/2/26 03:21, Yeoreum Yun wrote:
->> Add a helper to replace 'direct_gbpages' checks. Check the Kconfig
->> option and base CPU support before looking at the variable.
->>
->> This lets the compiler optimize things better, especially
->> collapse_pud_page() where most of the function can now be optimized
->> out when the PUD level is folded.
-> 
-> BTW... Looking at this, I think I'd be happy to just apply it to
-> tip/x86/mm and merge it by itself. Probably patch 14 too.
-> 
-> Holler if that would be useful to you.
+On 11/30/26 18:18, Yeoreum Yun wrote:
+> Using ptep_get() and its counterparts in common code is suboptimal on
+> kernel configurations with generic compile-time folded page tables.
+> By default, ptep_get() and its friends expands to READ_ONCE(),
+> forcing the compiler to emit a load even when the value is not used afterwards.
 
-I'll throw in v3 into -next today and see what falls out. Apparently so far no
-conflicts :)
+I'll throw this into a topic branch today to get this into -next. I think there
+should currently not be any conflicts with stuff in -next.
+
+Let me see ...
+
+I'd appreciate more arch review.
 
 -- 
 Cheers,
