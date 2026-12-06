@@ -1,109 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386840;
-	b=uSeY2xK0qZMy4qdGwAL0uc0JkSt4uBTYdqlEkJHzG05RW6nzwh/QbsbFouNroUPq1BzT
-	 TkXBX45neK4wkWjncrTyWV4YP3a51dkYlVPiTRN68PNBNVgukYT+BlPkDbGYOsbSIGEAL
-	 l9migBpoSAT520IXnQPhMGwmIwyd+PcjBoFBu/P2sUe/bAqavz/vI5VNtzJjXKvzRTSvS
-	 Ib21MQujyN5U8xzyZjDTjYafErYJFG9htYPlYLVKsVxbFXDUs/muHMCW+dJpn9hUipkX/
-	 TF+mcPkbKMmBPQQbbXmAHzc7o9J8XIbshYrn/3YWjedQiycH0gSpVaGgv22j+goRJhg==
+	t=1796594323;
+	b=5qyoqKL/zg186x+uIiF23zr5VjLkG2VxBXPo9Tr+Y1HWdQXf/NcS4ci+UmTnMhRL6/c5
+	 MC+Xyo7uAY3HF8wUoWp1v9nTkI8dtcwaPZGczzN8faFHDfY2d7zNxB5KjaE6PJKRHDIKT
+	 Z9YMw1f9stJpp4ic7EfA/r3bE1MJkc2T4Gw2FU/WpfreHH06aaOCdJdfG6ELtgXAtuJn2
+	 UA+ZlIWH8LmnFLmMZdDMDumhXZ7ityNqh42EMG7hpQeMTgMKRLBtGzU9pE9APHRJKTfIG
+	 IdpTjSVsrmlucEJz+Ou6EbpwdldLHwNf5YOrqXmOkDnlunRpBZkhB3CiJh6bgAEBOqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386840;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796594323;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
-	b=G/Wa352tye/v1KiclYX42PtiM9OBHk5qraseTPwaTZMIei+vIgMywv6+XcjLO+0FtzSV
-	 VNt6EomV6JQ9ZDH2WEdF87pXxekRCm9YA7BFym+B3rHVDoLNDxzo1TBVXLR+vuJoJRaSI
-	 eLqOjqjdqIftm9D9X3FCQHD3jIajySS+nZW4qSF2cCNs6wE1WqIt/CbskhedGoYIW6AXu
-	 M4V6vHd+Ex/3UvoRqAkFyZB+4giwFAj8vZ6HLqj3sOcamXESPXSFrWcplv4l2CU9Rqidy
-	 Xj3gVHnl/7rLIrkQrDKd/uTMJfW4QkwkRCpxNlQwhgZrlnQ6FX1F7D0hwwQznT2Vx7g==
+	bh=BzJFygjiU6puyyT2mw8NcO/5khX3CYR2qdWJ0sH/sy0=;
+	b=BC4SLS04vQAkfKxs2RNxcVnEEJNZ+MOG3eNXbdfVubT4tOt4iNm+NidFYTLCKiIoS5mT
+	 WVW576uXZr47kErReaKFBZOV0h1dGfyNVocpmvdEbCtHj3tJYcvCsKJadh+0ONd8dci3E
+	 vhlOAFEBNQyAeyrgP5McVUPXUumziEveGDUmdW57i5a50TvRcOwaE1nBz/5mBt5Rbkx4U
+	 drv+Iil8eBO75NMWtWiY+ZY6KxamhGqMN2Gm3HtoOyY4YOmve+QG66HMj6NzDDKfYuNVj
+	 S26tz75HkZ2YgZ7n6PNK0Nx8DiswU0m2ijLgG4a9vpQd3dpvDxgZJrtgE5MXgEXpsnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdifTza2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qu7iRVsK;
+	arc=none smtp.remote-ip=74.125.229.132
+Received: from mail-dl2-f4.google.com (mail-dl2-f4.google.com [74.125.229.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8886606A33A;
-	Fri,  4 Dec 2026 12:20:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD668606A31F
+	for <linux-openrisc@vger.kernel.org>; Sun,  6 Dec 2026 21:58:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD668606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdifTza2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B63A1F00897;
-	Fri,  4 Dec 2026 12:20:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386840;
-	bh=W4jaETGs0ucbbxaZYtGuPGi5nvrW2ecGKrVOZENfXig=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UdifTza262FmGXtgshj5eQdROe2aQlwCzmb9ddCmcl8KDx3k1pfszFRssr5MDbWBz
-	 W7PYzg4iekSaBH0wuXPecQ1gyeDNvakIHyZSbxUSrmUAY1KdzClpocTXr1i8Zz0VA/
-	 Oje6QznRn9EU0cido0ilaY3km6kl7dKsQJaDGPFEluF680QwYA1QA46VwkLgPt1TYJ
-	 nevX05TVjc5YOobF2t7DveeXRZLZq9lWInj9pP2lWEaoiObtc/4EhmxktNj9QnSO/l
-	 LlY17Ov4E750nUTdxIYuOuyX3TFGhZFYD71ENPk/g1uupHae1k4YiYvMOqehO8CVnx
-	 /tgAEtzq7gJew==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-To: Russell King <linux@armlinux.org.uk>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kairui Song <kasong@tencent.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Tianrui Zhao <zhaotianrui@loongson.cn>,
-	Bibo Mao <maobibo@loongson.cn>,
-	Anup Patel <anup@brainfault.org>,
-	Atish Patra <atish.patra@linux.dev>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qu7iRVsK
+Received: by mail-dl2-f4.google.com with SMTP id a92af1059eb24-1b5e3f5d33eso677408c88.0
+        for <linux-openrisc@vger.kernel.org>; Sun, 06 Dec 2026 13:58:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796594322; x=1797199122; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BzJFygjiU6puyyT2mw8NcO/5khX3CYR2qdWJ0sH/sy0=;
+        b=qu7iRVsK6V+LdyaVOyR+nxnGQSgBwi4GWA7AlXbS1UpPsYdY5i+drZtEQ8+D8nzWqK
+         HduRa8Rj6Q5ZXfK2aTJBINknudzWh1YzT3JYdMnozRIeFPx1CrFi5hdqGtzYkK/UsJUL
+         2fkMw/mPASCoO29gnHsPzD7A589gUXqqhfw3f5bOAbI9Xqj2UTSGRBvhEUY94LGitWqO
+         T9EN6WT0fZn5dqqDM0p3Z32/GVzYyoNQj39t49+KwPQb7GiIRcdvhIi8rHg8CjNIMjRf
+         Nmger5tOASHbrngraJGYBso63ID90BFFH6sPzLRhpmKOGrF8yPUk1Q6u0IyBnC5a3K85
+         HSkw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796594322; x=1797199122;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BzJFygjiU6puyyT2mw8NcO/5khX3CYR2qdWJ0sH/sy0=;
+        b=iDTE1RQQhe31TFShBn8eI7vWJld2WnmlqeMde99KB+gGORhmXoSaaMZeKtz1fTd/2B
+         2NDaMz10QrNXzyw9ipsKbiH6rv1F6yxuBvoKANZluYD+2TqC5GgJQWesPrbpNHOkuWRV
+         c84R8Df32olIRUJOEo8/uBCibKwPSWFZrlvsKTAgIp+01BDz9AYWGoKVd7PLDwsOSTNZ
+         UDNP0DQ8QrqtKwm7gp8vyIcvutO9fkzDbIk0HirW+NGxbCpI6WnK+ul+BzhoTl7cSuL4
+         g/kOsNFKs/lVVDvMvsSE8VsBwPjPCcIn6ET3gofXoWYc6mevqE3K/SIKid8ZdfoM3ZXC
+         zxtg==
+X-Forwarded-Encrypted: i=1; AL+hErGhyCLBVy/AMQJ+MRGd67vtIb/nqyzGrIGdqMqufUeAA14c6LDzbixt4wZ6jMVUqSA9ukfBzFjGRI6jMrDFmQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uESy1qXPkV7vX8DqVguTjjkBY7+Sjs1yBTR8iDUmsLNteI1abBE
+	j1tbtBr23G8wrX2Iivs9fP3NQECIb2eJtoivFhYrAGZ3yBVXLbOPtUtd
+X-Gm-Gg: AZFdTZe2ii0Zrb4JTIfOUqJg/XI359p2IUtAI8mSXLjumagzDOXGhUf3JZdsjUJ3ax0
+	QF+I3RToHLRKbDhra/BZ41hkYEmWEgBCKIAYxhxbFPbRQw6l7fo2wh67pfMcJtCPMUlgeDqnIYs
+	dX9B3T/qrxldQcp6SJblMlowr4NRGUCH6vc5DHxispyAfggVKcKyy7th3Fs4bo7QyVk7zinC51v
+	5rlG9E3KMoZuYEaQLMB2JTQhU6G6MALT2xAv3EKhbwslb1HW1GRNHeU8O+R1MfH9K09LCybxrgm
+	qHU+bumIkvRRFEco453E03XX9+hT2V+0jqKXnL2BL+djyOEWiD9IYbEPDJuU4LSWz41AFwt8LhL
+	E0S74G1n5jGcG2kvXjFSHqyKVdZVx1Eg5dfEB9N9LDqEbS9bVQQCWSSTz91LX7YTxtnXaMZsTFM
+	tUMmMlfJvK7/wdabOFasaWumeFDI5WML8MeoblTQ5x68/s3eJGKNAq/FH369OHTWl51N6Ho8gnM
+	9OgGs/xQOkybqOHuCQB6aGhCCWjwwnCZO7RR5nk/0TB42gUWd7C8mQpftiCjDSKXZ/7ZYfrmIPD
+	4Qa7aINwWcgAk/MlzQuohUfAOXbrMhKG/ZMfmDWxgVjEDAaZ6zL+qIOoCjhnZQVy2yR6zLozZe+
+	SmxCLKuRzKXwjsUAWun+DEm5h93EuuBsFxP21eeWknomiPU1UqLl7JXwA1wzJ7PxmVfPglIzxe2
+	H5HS5aDLldSWUuAwNvl4s=
+X-Received: by 2002:a05:7300:430b:b0:384:988d:6ec2 with SMTP id 5a478bee46e88-387521f68dfmr14648409eec.33.1796594321777;
+        Sun, 06 Dec 2026 13:58:41 -0800 (PST)
+Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5c89sm57886971eec.18.2026.12.06.13.58.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 13:58:41 -0800 (PST)
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+To: Radu Rendec <radu@rendec.net>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-openrisc@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
 	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Baruch Siach <baruch@tkos.co.il>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
 	Jonas Bonn <jonas@southpole.se>,
 	Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>,
 	Stafford Horne <shorne@gmail.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	loongarch@lists.linux.dev,
-	linux-mips@vger.kernel.org,
-	linux-arch@vger.kernel.org,
-	linux-mm@kvack.org,
-	kvm@vger.kernel.org,
-	kvm-riscv@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-openrisc@vger.kernel.org,
-	stable@vger.kernel.org,
-	Muhammad Usama Anjum <usama.anjum@arm.com>,
-	Sohil Mehta <sohil.mehta@intel.com>
-Subject: Re: [PATCH v4 00/20] mm: change behavior of pXdp_get()/pXd_page() in compile-time folded pgtable
-Date: Fri,  4 Dec 2026 13:20:24 +0100
-Message-ID: <179638673541.10322.9211891217991517574.b4-ty@b4>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
-References: <20261201-dummy_ptxp3-v4-0-9dec1da6a49a@arm.com>
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Subject: [PATCH] irqchip: replace GPLv2 license headers with SPDX-License-Identifier
+Date: Sun,  6 Dec 2026 13:58:33 -0800
+Message-ID: <20261206215838.253587-1-enelsonmoore@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-openrisc@vger.kernel.org
 List-Id: <linux-openrisc.vger.kernel.org>
 List-Post: <mailto:linux-openrisc@vger.kernel.org>
@@ -113,97 +112,380 @@ List-Unsubscribe: <mailto:linux-openrisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-openrisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Tue, 01 Dec 2026 17:07:02 +0000, Yeoreum Yun wrote:
-> Using ptep_get() and its counterparts in common code is suboptimal on
-> kernel configurations with generic compile-time folded page tables.
-> By default, ptep_get() and its friends expand to READ_ONCE(),
-> forcing the compiler to emit a load even when the value is not used afterwards.
-> 
-> This issue was recently reported by Christophe Leroy [1] for ppc32
-> preventing further code conversion to ptep_get()/pmdp_get()/... helper
-> and the same behavior can also be observed on arm64 when built with
-> 2- or 3-level page tables
-> 
-> [...]
+Many irqchip-related files contain GPLv2 boilerplate text in their
+header comments. Replace this text with SPDX-License-Identifier
+comments. Also take the opportunity to fix a few formatting issues
+noticed while reviewing these changes.
 
-Applied, thanks!
+These changes were largely scripted.
 
-I fixed up some more patch descriptions:
+Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+---
+ drivers/irqchip/irq-atmel-aic-common.c | 5 +----
+ drivers/irqchip/irq-atmel-aic-common.h | 5 +----
+ drivers/irqchip/irq-atmel-aic.c        | 5 +----
+ drivers/irqchip/irq-atmel-aic5.c       | 5 +----
+ drivers/irqchip/irq-digicolor.c        | 5 +----
+ drivers/irqchip/irq-dw-apb-ictl.c      | 5 +----
+ drivers/irqchip/irq-mvebu-gicp.c       | 5 +----
+ drivers/irqchip/irq-mvebu-icu.c        | 5 +----
+ drivers/irqchip/irq-mvebu-odmi.c       | 5 +----
+ drivers/irqchip/irq-mvebu-pic.c        | 5 +----
+ drivers/irqchip/irq-ompic.c            | 6 +-----
+ drivers/irqchip/irq-orion.c            | 5 +----
+ drivers/irqchip/irq-sun4i.c            | 5 +----
+ drivers/irqchip/irq-sunxi-nmi.c        | 5 +----
+ drivers/irqchip/irq-ts4800.c           | 5 +----
+ drivers/irqchip/irqchip.c              | 5 +----
+ drivers/irqchip/spear-shirq.c          | 6 ++----
+ include/linux/irqchip.h                | 5 +----
+ 18 files changed, 19 insertions(+), 73 deletions(-)
 
-- * #1: fixed the subject (p4d|pud|pmd) and the Fixes: tag
-- * #10: fixed a typo in the subject
-- * #12: fixed two typos
-- * #16: minor wording tweaks
-- * #17: fixed the example (pmd_offset()) and a typo
-- * Only kept the link to Christophe's report in #16
-
-@Levi, your SoB was missing on the patches from Dave and me that you sent
-(#1-#7, #12, #15-#17, #20), so I added it.
-
-Please shout if you disagree.
-
-
-tree: mm/core.git
-branch: core-7.5.folded
-
-Applied patches will appear soon in mm-next, followed by linux-next.
-
-Please report any outstanding bugs that were missed during review, so we
-can either drop the patch series or decide how to fix it up.
-
-It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
-though the patches have already been applied. If possible, patch trailers
-will be updated.
-
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. Further, this is not a guarantee that the
-patches will go upstream. If in doubt, please check the listed branch.
-
-[01/20] mm/pgtable: define (pgd|p4d|pud)_offset_lockless() for folded page tables
-        https://git.kernel.org/mm/core/c/76a63570
-[02/20] ARM: mm: make nommu pgd_t a scalar
-        https://git.kernel.org/mm/core/c/de21e5a2
-[03/20] ARM: mm: make 2-level pgd_t a scalar
-        https://git.kernel.org/mm/core/c/88243a1d
-[04/20] ARM: mm: remove custom pgdp_get()
-        https://git.kernel.org/mm/core/c/871f447e
-[05/20] LoongArch: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/28d67fd4
-[06/20] MIPS: mm: define pud_leaf() only when PUD exists
-        https://git.kernel.org/mm/core/c/c6d9c3be
-[07/20] mm/pgtable: define (pgd|p4d|pud)_leaf() for folded page tables
-        https://git.kernel.org/mm/core/c/e051d1ab
-[08/20] LoongArch: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/fcb4277a
-[09/20] RISC-V: KVM: Don't pass stack copies of pXd to pXd_offset()
-        https://git.kernel.org/mm/core/c/9e6637be
-[10/20] RISC-V: mm: use proper set_pXd() for generic compile-time folded patable in vmalloc_fault()
-        https://git.kernel.org/mm/core/c/f78ab32f
-[11/20] mm/pgtable: redefine PGTABLE_LEVEL enum with ascending order from PGD
-        https://git.kernel.org/mm/core/c/d12f330b
-[12/20] x86/mm: Introduce helper for checking direct map 1G page support
-        https://git.kernel.org/mm/core/c/30c870af
-[13/20] x86/mm: Use pgtable_level enum in effective_prot_pXd()
-        https://git.kernel.org/mm/core/c/88b129b3
-[14/20] x86/mm: Carve out the generic compile-time folded pgtable case in effective_prot()
-        https://git.kernel.org/mm/core/c/eabd8260
-[15/20] openrisc: mm: drop __pmd_offset()
-        https://git.kernel.org/mm/core/c/356d139f
-[16/20] mm/pgtable: optimize pmdp_get() and friends for folded pagetable levels
-        https://git.kernel.org/mm/core/c/5a5dc605
-[17/20] mm/pgtable: catch abuse of folded dummy pgd_t/p4d_t/pud_t
-        https://git.kernel.org/mm/core/c/60d391ea
-[18/20] mm/pgtable: disallow pXd_page() and friends with folded dummy values
-        https://git.kernel.org/mm/core/c/88b2b135
-[19/20] mm/pgtable: disallow calling folded set_pgd/set_p4d/set_pud with dummy
-        https://git.kernel.org/mm/core/c/7f1e5a45
-[20/20] Documentation: mm: clarify behaviour of compile-time folded page tables
-        https://git.kernel.org/mm/core/c/7bd327d2
-
+diff --git a/drivers/irqchip/irq-atmel-aic-common.c b/drivers/irqchip/irq-atmel-aic-common.c
+index 7a1d60ee0d51..f9d52436b2e4 100644
+--- a/drivers/irqchip/irq-atmel-aic-common.c
++++ b/drivers/irqchip/irq-atmel-aic-common.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Atmel AT91 common AIC (Advanced Interrupt Controller) code shared by
+  * irq-atmel-aic and irq-atmel-aic5 drivers
+@@ -8,10 +9,6 @@
+  *  Copyright (C) 2014 Free Electrons
+  *
+  *  Author: Boris BREZILLON <boris.brezillon@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/errno.h>
+diff --git a/drivers/irqchip/irq-atmel-aic-common.h b/drivers/irqchip/irq-atmel-aic-common.h
+index 242e62c1851e..0bdd7b985865 100644
+--- a/drivers/irqchip/irq-atmel-aic-common.h
++++ b/drivers/irqchip/irq-atmel-aic-common.h
+@@ -1,3 +1,4 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * Atmel AT91 common AIC (Advanced Interrupt Controller) header file
+  *
+@@ -7,10 +8,6 @@
+  *  Copyright (C) 2014 Free Electrons
+  *
+  *  Author: Boris BREZILLON <boris.brezillon@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #ifndef __IRQ_ATMEL_AIC_COMMON_H
+diff --git a/drivers/irqchip/irq-atmel-aic.c b/drivers/irqchip/irq-atmel-aic.c
+index 4a7935e75e4d..dcf5f307536b 100644
+--- a/drivers/irqchip/irq-atmel-aic.c
++++ b/drivers/irqchip/irq-atmel-aic.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Atmel AT91 AIC (Advanced Interrupt Controller) driver
+  *
+@@ -7,10 +8,6 @@
+  *  Copyright (C) 2014 Free Electrons
+  *
+  *  Author: Boris BREZILLON <boris.brezillon@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/irqchip/irq-atmel-aic5.c b/drivers/irqchip/irq-atmel-aic5.c
+index efc791da5832..f09086752276 100644
+--- a/drivers/irqchip/irq-atmel-aic5.c
++++ b/drivers/irqchip/irq-atmel-aic5.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Atmel AT91 AIC5 (Advanced Interrupt Controller) driver
+  *
+@@ -7,10 +8,6 @@
+  *  Copyright (C) 2014 Free Electrons
+  *
+  *  Author: Boris BREZILLON <boris.brezillon@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/irqchip/irq-digicolor.c b/drivers/irqchip/irq-digicolor.c
+index eb5a8de82751..6920c2abc94f 100644
+--- a/drivers/irqchip/irq-digicolor.c
++++ b/drivers/irqchip/irq-digicolor.c
+@@ -1,13 +1,10 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Conexant Digicolor SoCs IRQ chip driver
+  *
+  * Author: Baruch Siach <baruch@tkos.co.il>
+  *
+  * Copyright (C) 2014 Paradox Innovation Ltd.
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/io.h>
+diff --git a/drivers/irqchip/irq-dw-apb-ictl.c b/drivers/irqchip/irq-dw-apb-ictl.c
+index b3673bc1205c..b56eb2414d7f 100644
+--- a/drivers/irqchip/irq-dw-apb-ictl.c
++++ b/drivers/irqchip/irq-dw-apb-ictl.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Synopsys DW APB ICTL irqchip driver.
+  *
+@@ -5,10 +6,6 @@
+  *
+  * based on GPL'ed 2.6 kernel sources
+  *  (c) Marvell International Ltd.
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/io.h>
+diff --git a/drivers/irqchip/irq-mvebu-gicp.c b/drivers/irqchip/irq-mvebu-gicp.c
+index 10ff1f49425e..6b7868ffaa4d 100644
+--- a/drivers/irqchip/irq-mvebu-gicp.c
++++ b/drivers/irqchip/irq-mvebu-gicp.c
+@@ -1,11 +1,8 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Copyright (C) 2017 Marvell
+  *
+  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/io.h>
+diff --git a/drivers/irqchip/irq-mvebu-icu.c b/drivers/irqchip/irq-mvebu-icu.c
+index 74ccf72497e0..e5da7568baf9 100644
+--- a/drivers/irqchip/irq-mvebu-icu.c
++++ b/drivers/irqchip/irq-mvebu-icu.c
+@@ -1,12 +1,9 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Copyright (C) 2017 Marvell
+  *
+  * Hanna Hawa <hannah@marvell.com>
+  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/interrupt.h>
+diff --git a/drivers/irqchip/irq-mvebu-odmi.c b/drivers/irqchip/irq-mvebu-odmi.c
+index 94e7eda46e81..9cf3e59a5a67 100644
+--- a/drivers/irqchip/irq-mvebu-odmi.c
++++ b/drivers/irqchip/irq-mvebu-odmi.c
+@@ -1,11 +1,8 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Copyright (C) 2016 Marvell
+  *
+  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #define pr_fmt(fmt) "GIC-ODMI: " fmt
+diff --git a/drivers/irqchip/irq-mvebu-pic.c b/drivers/irqchip/irq-mvebu-pic.c
+index b33f08eed98f..b03813ad348f 100644
+--- a/drivers/irqchip/irq-mvebu-pic.c
++++ b/drivers/irqchip/irq-mvebu-pic.c
+@@ -1,12 +1,9 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Copyright (C) 2016 Marvell
+  *
+  * Yehuda Yitschak <yehuday@marvell.com>
+  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/interrupt.h>
+diff --git a/drivers/irqchip/irq-ompic.c b/drivers/irqchip/irq-ompic.c
+index f0e0b435bb1d..8431ea072715 100644
+--- a/drivers/irqchip/irq-ompic.c
++++ b/drivers/irqchip/irq-ompic.c
+@@ -1,13 +1,10 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Open Multi-Processor Interrupt Controller driver
+  *
+  * Copyright (C) 2014 Stefan Kristiansson <stefan.kristiansson@saunalahti.fi>
+  * Copyright (C) 2017 Stafford Horne <shorne@gmail.com>
+  *
+- * This file is licensed under the terms of the GNU General Public License
+- * version 2.  This program is licensed "as is" without any warranty of any
+- * kind, whether express or implied.
+- *
+  * The ompic device handles IPI communication between cores in multi-core
+  * OpenRISC systems.
+  *
+@@ -55,7 +52,6 @@
+  *   | ompic  |<===/    | Device |<===/
+  *   |  IPI   |         +--------+
+  *   +--------+*
+- *
+  */
+ 
+ #include <linux/io.h>
+diff --git a/drivers/irqchip/irq-orion.c b/drivers/irqchip/irq-orion.c
+index dddbc05917c0..47bda261f243 100644
+--- a/drivers/irqchip/irq-orion.c
++++ b/drivers/irqchip/irq-orion.c
+@@ -1,11 +1,8 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Marvell Orion SoCs IRQ chip driver.
+  *
+  * Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/io.h>
+diff --git a/drivers/irqchip/irq-sun4i.c b/drivers/irqchip/irq-sun4i.c
+index b095d45da75d..54f24c08388c 100644
+--- a/drivers/irqchip/irq-sun4i.c
++++ b/drivers/irqchip/irq-sun4i.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A1X SoCs IRQ chip driver.
+  *
+@@ -8,10 +9,6 @@
+  * Based on code from
+  * Allwinner Technology Co., Ltd. <www.allwinnertech.com>
+  * Benn Huang <benn@allwinnertech.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/io.h>
+diff --git a/drivers/irqchip/irq-sunxi-nmi.c b/drivers/irqchip/irq-sunxi-nmi.c
+index 3a5e81ddcb7c..717bb375e987 100644
+--- a/drivers/irqchip/irq-sunxi-nmi.c
++++ b/drivers/irqchip/irq-sunxi-nmi.c
+@@ -1,11 +1,8 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A20/A31 SoCs NMI IRQ chip driver.
+  *
+  * Carlo Caione <carlo.caione@gmail.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #define DRV_NAME	"sunxi-nmi"
+diff --git a/drivers/irqchip/irq-ts4800.c b/drivers/irqchip/irq-ts4800.c
+index 1698cd8a43a4..dc4963d07720 100644
+--- a/drivers/irqchip/irq-ts4800.c
++++ b/drivers/irqchip/irq-ts4800.c
+@@ -1,11 +1,8 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Multiplexed-IRQs driver for TS-4800's FPGA
+  *
+  * Copyright (c) 2015 - Savoir-faire Linux
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/interrupt.h>
+diff --git a/drivers/irqchip/irqchip.c b/drivers/irqchip/irqchip.c
+index 689c8e448901..0cbd36eebf3e 100644
+--- a/drivers/irqchip/irqchip.c
++++ b/drivers/irqchip/irqchip.c
+@@ -1,11 +1,8 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Copyright (C) 2012 Thomas Petazzoni
+  *
+  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/acpi.h>
+diff --git a/drivers/irqchip/spear-shirq.c b/drivers/irqchip/spear-shirq.c
+index 576e55569d77..063f256f44a4 100644
+--- a/drivers/irqchip/spear-shirq.c
++++ b/drivers/irqchip/spear-shirq.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * SPEAr platform shared irq layer source file
+  *
+@@ -6,11 +7,8 @@
+  *
+  * Copyright (C) 2012 ST Microelectronics
+  * Shiraz Hashim <shiraz.linux.kernel@gmail.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2. This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
++
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
+ #include <linux/err.h>
+diff --git a/include/linux/irqchip.h b/include/linux/irqchip.h
+index bc4ddacd6ddc..b86f8524e32d 100644
+--- a/include/linux/irqchip.h
++++ b/include/linux/irqchip.h
+@@ -1,11 +1,8 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * Copyright (C) 2012 Thomas Petazzoni
+  *
+  * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #ifndef _LINUX_IRQCHIP_H
 -- 
-Cheers,
+2.43.0
 
-David
