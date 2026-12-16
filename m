@@ -1,74 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782142;
-	b=rfORawT4DbAfT6H/wVwy9j55939pEhCUUvITYYMda2mjxu78BmkOaeer4+nMKIRAVyJK
-	 5TDIR8yDK+/qZIWwNX5gRBKfmLaSFGjrWlYSS81xSFzU8DcKwsxsp8fS3g9Fk2zG59OHb
-	 Vf7fZwMXppRSdYLLCSBLWBY8anF+TQocqxd3IKV9V2lWXmxLYe36ZrF1XctYSj17Nsy8j
-	 FWyGKfAzW/vgVmwhzjugSEoxjcoQ88hJGJiNxzGaJk3Fh7wRgV9NNMTm0+dy+f1z4HcvB
-	 D7geHsI7LZusxGexFtju33jfYHYDcEAPJMaPg5tMc3f6+53qbtFSOv9BfE4Ta+K2OFw==
+	t=1797412364;
+	b=LksVquQIt116NYvlzzzxOz/CEMHpnk0V3wqAj5MnOss2/gyLfSdPTuqgFvaMnroI820I
+	 Qt2l/xtqFJw0vN8ug6N3BITLVTdoRMV46+DAvENZHtAsuy8SSV/ZZU3lXccNiQiopkHnf
+	 Cr3sEDJf9mBHTvP27BQJI6/7EM5SkPV4z/9wlZnNo6eo5KqKkOctzcok8VvxGFjhx1ZUH
+	 GKIWCvBs3BiDOdTZ3wIjmP0kBfoUAThEXjf5oN8YVi9XNIGN+VubHUjRbT7TLwmntS4q0
+	 d3rc2Ftqe+JIbopxIIW2XLAhpEcaf0Ofk7b6ZSFhWdzuJSTBFnYgiHreC+pegEQruRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782142;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=nFq9CamdlU3KNnXMBl/h01h23AeNyYBo0nuLaf1zJ44=;
-	b=Es2kaqNjXcrLJJv1e4oNOhluXGNAult84f4KWy+I9C4M2JK+XapM2+ZEgZqCnl0vhYEu
-	 V53dAEXCx86fxlZX2k5xoi23e7uRZGtFYx/S9ciblTjlizlAo9CVe/Wc2UyFJU/r5E/md
-	 EzjbRqZP/2E+JiOK5zb45aiuOGHmZlUjNgFx9Y5FcaQ6IFLjamr6GqErPGBJfcuQzT4ez
-	 PdMcr1L05QKkge+qboEsRD5vHt0hF61v4e+rn6WL+09AQLrVfSo1OkPNferiZqcAqWRNA
-	 lbWw6CsAOW1lplNmsgkoI2AHTO0ItgrHuGAXvCP+x6qDp17Kgxj7rS6+pIM09N/C8Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412364;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=73IoH5lJ53RrtR6ondoqiuS9mjxnRuUJPj5z7tvjLV8=;
+	b=vMxa8hRw4FpFY3AfQhpisJkWaUw8uhnEBNXNJNmK+01M7fKHuuC4JaYhgHQx6dtt/481
+	 4ZecRMVytGPXzMLxBU3zkZA1KVDd+0HDS9Pq3pe0OT9k++ftv68sohqQY0GqsSfQR4ksV
+	 kLK1Mb2PM2M9wXY4pljD6nGDeLx9PrBWFIaTXUAHct10q84qfoVfJy2Zxx9+g4J3vt7oU
+	 qvyrGT3Iom6OhLNtYoWllcstYdOUPdsKBMFezKfM7Cy4oG2UejNQ1tVq9jv6nW0UujbO8
+	 eyxI1xn4YrJVgciN210szC5N+/rOOo+mEC7/TaT3tUo05qhjSKOKnBRiRzlHt/WTRLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=Fc+k2ocH;
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mToU6h6I;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF0E606A320
-	for <linux-openrisc@vger.kernel.org>; Wed,  9 Dec 2026 02:09:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AF0E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD20C606A320
+	for <linux-openrisc@vger.kernel.org>; Wed, 16 Dec 2026 09:12:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD20C606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=Fc+k2ocH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796782133;
-	bh=QVTEYBsfSBTJqkTjT43sGvi+Kd11Vc9u5VtHfxt8xcs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=Fc+k2ocHQvES5axZivUym1RCJmMRI8GMTT2bF0R+j21G0sf+0MKRoGVyv23/O2QKy
-	 OCIrWjsanTmsuLApezp3vBOvrzS1vFoCyHBNSBlDuPMgvZfNooYxD03ZlsHygK4NQd
-	 nFJpJ6Ug3WcMRlBZb836WxwYY03UwjbMxNRbYfNXhjq9/DJ+RCl2q2GZBT4pXdDVrY
-	 vhqRVPT0On0+z+GagFmBaR2NoTJnDIj2+FZBuitu+3ThABy6C4SGY8B1BQqjyttPBn
-	 tXG8DTF96VWT8/gp7NtY5Shf4LRFRQ6A8FQVpZ9hNyMr8uQRrCDeHghrkap/LXNM57
-	 +Ug8GM2neAm8Q==
-Received: from [172.16.1.1] (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 2C0B11C01B6;
-	Wed, 09 Dec 2026 04:08:50 +0200 (EET)
-Message-ID: <679af7fe2792dbbe6f018adf8e2849c3f9659e15.camel@rendec.net>
-Subject: Re: [PATCH] irqchip: replace GPLv2 license headers with
- SPDX-License-Identifier
-From: Radu Rendec <radu@rendec.net>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-openrisc@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev
-Cc: Thomas Gleixner <tglx@kernel.org>, Nicolas Ferre	
- <nicolas.ferre@microchip.com>, Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>, Baruch Siach <baruch@tkos.co.il>, Andrew Lunn
- <andrew@lunn.ch>,  Gregory Clement <gregory.clement@bootlin.com>, Sebastian
- Hesselbarth <sebastian.hesselbarth@gmail.com>, Jonas Bonn
- <jonas@southpole.se>, Stefan Kristiansson
- <stefan.kristiansson@saunalahti.fi>,  Stafford Horne <shorne@gmail.com>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Date: Tue, 08 Dec 2026 21:08:46 -0500
-In-Reply-To: <20261206215838.253587-1-enelsonmoore@gmail.com>
-References: <20261206215838.253587-1-enelsonmoore@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mToU6h6I
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce1b8d16c31so906738a12.1
+        for <linux-openrisc@vger.kernel.org>; Wed, 16 Dec 2026 01:12:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797412363; x=1798017163; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=73IoH5lJ53RrtR6ondoqiuS9mjxnRuUJPj5z7tvjLV8=;
+        b=mToU6h6IWD1yhwKz4B4Ux6R+iaeTAC5ZP+e51UkYSS0kS9C+5l5E67AwDydZdhrkP1
+         WVQH2ULlTFJgwC1ph91Y9Q2rwughEn2xtxUf7Hl3YD1/hM+8V+7BrQx4c/e/+wi1/sH8
+         CBr13J22j5wqOb0sMAwhcVKr8g/zTryTZRzBeE/tsUFxBRftKidpiB/Jb3SxuwaEDCrA
+         wQFWMcDC7UgyY4HM34AR6WlVs+Ce2LiiSUSTleY8ldwKm1YvWeKbwjuC8yQuoG8SvHGs
+         aXGlR5xLls/cJP9qUPNsTgxseW/jcERkn34142/+mmufESq5kINxWGaEksZD0X8N+dMB
+         QROw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797412363; x=1798017163;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=73IoH5lJ53RrtR6ondoqiuS9mjxnRuUJPj5z7tvjLV8=;
+        b=ekE7iBkmFd0oyNMNTMd8wftU1kMuMoWZpiFmdSK2+uGnDgh1dtYa9BajglBrVPxQTr
+         Cdl6dEsT4NU/JgTLn6dKkBDuA8wx79wOzUnTrnXmnC8ZPNe3HjToVOcSoMCABvp2gmaH
+         fY/OMbGngkgl/tdaVslI2KRLSjoBdmaXpRfsdfIEz0JcjyahyVhx2aKNXb2fu2xZ1/Ub
+         duEYmHu3kM36LE1ZxvqMkwI0z8Blj/Z8c/ZzecqwD2mzBckCZR68q+eDc0EsfohggmX3
+         7wvCGbGRsIfx6b1yte8YByG52LT2UoIbLZKgASB1h1QPuWAjKL49Hc98xpFZbQ0+1TkA
+         UWqg==
+X-Forwarded-Encrypted: i=1; AL+hErGZLiK7gn6j3kTvpdyFcIoG8oU/vILfddlCyw0R7mFoLYgXNmBEzpASQEeGy6moSXRdpl0eCUxfH+RJgOnCBA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHV2v+XBctlJ53bnLmXJGLn00pUc0unXXWnKXyQZrr7aICl9ppI
+	KzyzOYL9jZodmuEswTFKFXcfUc578vErFDrDMHDKnJt8LcgTbbWFEVP0
+X-Gm-Gg: AZFdTZfFNQURn4n0e3PU0iWb7PfQWqAgmECv7LcZ8TmxEi45sQ9ksb5JLsA90a70mcT
+	XGTo7tq5UfJXxH87l3lhDPnV9/6apYs3RvixJ0mTm9dvg7NHIxpB4Nt95D34m4yH7LbngdsBgcR
+	fQj6s1Yx5VZMTtNvdHr7ZI2kgsqYDntK0XE9NFFiToX+BtxtGlCY7LY/YVCgtDdQ+dLbJdbj15v
+	Kj25pB0Dxugp/s4HNsVAn5IGKOhvHYWu/DsvM3ABKH3PYhYimHOsbcn0CK6Bx8Hn9Kr7WB2hK/o
+	+T0ktt2j2gTFFiPTJBmtB4IwtS1dtmZj3yaxeLLCCdaFWhHdwWmAwQKs4Boyq1Pb9PHUhmPSyOl
+	0pHSKnAm+Po7lXmVFY2syvbttyS+X7LqbAoR01C51ZcZZCEQbAeeIXg4U6+nkjLsgeO/+F7Z0NL
+	mLO3xnf+2fbGoq4T8xaMdRw3uV+yfsw3+ZLRgt67nLgKT/Z6+BTqaqxssNyoNlTqKMFBfaD15al
+	sxICYHErP7olSzEUYHyM7/kfT++ZWsTqCMjp78MR1nMDqB/r3VLHHzYcymrNctrxFDrgEtA2whj
+	ESUiaMh2kbAVgIuEhPhnxkqzew3d9eCIudijloducROUiKHfcPPmoPdpRWrE7ttqUvSY1Lh6rNP
+	PvnjT5kZFVN8krABavjjWpsljUJ2iX0X88uA=
+X-Received: by 2002:a05:6a21:2c03:b0:3f2:acd9:132e with SMTP id adf61e73a8af0-42830ae6b61mr1923845637.61.1797412363117;
+        Wed, 16 Dec 2026 01:12:43 -0800 (PST)
+Received: from ?IPV6:2401:4900:1c43:f5c1:8363:4f75:2783:cf92? ([2401:4900:1c43:f5c1:8363:4f75:2783:cf92])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf69568sm1875937a12.14.2026.12.16.01.12.38
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 01:12:42 -0800 (PST)
+Message-ID: <d9c27ede-d045-4e27-967b-aea5b68a0e80@gmail.com>
+Date: Wed, 16 Dec 2026 14:42:36 +0530
 X-Mailing-List: linux-openrisc@vger.kernel.org
 List-Id: <linux-openrisc.vger.kernel.org>
 List-Post: <mailto:linux-openrisc@vger.kernel.org>
@@ -78,420 +93,134 @@ List-Unsubscribe: <mailto:linux-openrisc+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-openrisc+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/4] openrisc: Add KProbes
+To: Stafford Horne <shorne@gmail.com>
+Cc: jonas@southpole.se, stefan.kristiansson@saunalahti.fi, naveen@kernel.org,
+ davem@davemloft.net, mhiramat@kernel.org, pjw@kernel.org,
+ wangruikang@iscas.ac.cn, namcao@linutronix.de, kees@kernel.org,
+ linux-openrisc@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260930202744.50489-1-sahilcdq0@gmail.com>
+ <20261026201240.107462-3-sahilcdq0@gmail.com> <avAo140Wc1CerVwf@antec>
+ <33becbe3-867a-4e54-8471-7f0101af8623@gmail.com> <avkOmdojYYJkeer4@antec>
+ <af1d4e40-9d2f-4a7a-bd0c-3661b07a4599@gmail.com> <awqFRDdsH3S47XgT@antec>
+Content-Language: en-US
+From: Sahil <sahilcdq0@gmail.com>
+In-Reply-To: <awqFRDdsH3S47XgT@antec>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sun, 2026-12-06 at 13:58 -0800, Ethan Nelson-Moore wrote:
-> Many irqchip-related files contain GPLv2 boilerplate text in their
-> header comments. Replace this text with SPDX-License-Identifier
-> comments. Also take the opportunity to fix a few formatting issues
-> noticed while reviewing these changes.
->=20
-> These changes were largely scripted.
->=20
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Hi Stafford,
 
-Reviewed-by: Radu Rendec <radu@rendec.net>
+Apologies for the delay in my response.
 
-> ---
-> =C2=A0drivers/irqchip/irq-atmel-aic-common.c | 5 +----
-> =C2=A0drivers/irqchip/irq-atmel-aic-common.h | 5 +----
-> =C2=A0drivers/irqchip/irq-atmel-aic.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-atmel-aic5.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-digicolor.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-dw-apb-ictl.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 5=
- +----
-> =C2=A0drivers/irqchip/irq-mvebu-gicp.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-mvebu-icu.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-mvebu-odmi.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-mvebu-pic.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-ompic.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 6 +-----
-> =C2=A0drivers/irqchip/irq-orion.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-sun4i.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-sunxi-nmi.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-ts4800.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irqchip.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/spear-shirq.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 | 6 ++----
-> =C2=A0include/linux/irqchip.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 5 +----
-> =C2=A018 files changed, 19 insertions(+), 73 deletions(-)
->=20
-> diff --git a/drivers/irqchip/irq-atmel-aic-common.c b/drivers/irqchip/irq=
--atmel-aic-common.c
-> index 7a1d60ee0d51..f9d52436b2e4 100644
-> --- a/drivers/irqchip/irq-atmel-aic-common.c
-> +++ b/drivers/irqchip/irq-atmel-aic-common.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Atmel AT91 common AIC (Advanced Interrupt Controller) code share=
-d by
-> =C2=A0 * irq-atmel-aic and irq-atmel-aic5 drivers
-> @@ -8,10 +9,6 @@
-> =C2=A0 *=C2=A0 Copyright (C) 2014 Free Electrons
-> =C2=A0 *
-> =C2=A0 *=C2=A0 Author: Boris BREZILLON <boris.brezillon@free-electrons.co=
-m>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/errno.h>
-> diff --git a/drivers/irqchip/irq-atmel-aic-common.h b/drivers/irqchip/irq=
--atmel-aic-common.h
-> index 242e62c1851e..0bdd7b985865 100644
-> --- a/drivers/irqchip/irq-atmel-aic-common.h
-> +++ b/drivers/irqchip/irq-atmel-aic-common.h
-> @@ -1,3 +1,4 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> =C2=A0/*
-> =C2=A0 * Atmel AT91 common AIC (Advanced Interrupt Controller) header fil=
-e
-> =C2=A0 *
-> @@ -7,10 +8,6 @@
-> =C2=A0 *=C2=A0 Copyright (C) 2014 Free Electrons
-> =C2=A0 *
-> =C2=A0 *=C2=A0 Author: Boris BREZILLON <boris.brezillon@free-electrons.co=
-m>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#ifndef __IRQ_ATMEL_AIC_COMMON_H
-> diff --git a/drivers/irqchip/irq-atmel-aic.c b/drivers/irqchip/irq-atmel-=
-aic.c
-> index 4a7935e75e4d..dcf5f307536b 100644
-> --- a/drivers/irqchip/irq-atmel-aic.c
-> +++ b/drivers/irqchip/irq-atmel-aic.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Atmel AT91 AIC (Advanced Interrupt Controller) driver
-> =C2=A0 *
-> @@ -7,10 +8,6 @@
-> =C2=A0 *=C2=A0 Copyright (C) 2014 Free Electrons
-> =C2=A0 *
-> =C2=A0 *=C2=A0 Author: Boris BREZILLON <boris.brezillon@free-electrons.co=
-m>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/init.h>
-> diff --git a/drivers/irqchip/irq-atmel-aic5.c b/drivers/irqchip/irq-atmel=
--aic5.c
-> index efc791da5832..f09086752276 100644
-> --- a/drivers/irqchip/irq-atmel-aic5.c
-> +++ b/drivers/irqchip/irq-atmel-aic5.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Atmel AT91 AIC5 (Advanced Interrupt Controller) driver
-> =C2=A0 *
-> @@ -7,10 +8,6 @@
-> =C2=A0 *=C2=A0 Copyright (C) 2014 Free Electrons
-> =C2=A0 *
-> =C2=A0 *=C2=A0 Author: Boris BREZILLON <boris.brezillon@free-electrons.co=
-m>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/init.h>
-> diff --git a/drivers/irqchip/irq-digicolor.c b/drivers/irqchip/irq-digico=
-lor.c
-> index eb5a8de82751..6920c2abc94f 100644
-> --- a/drivers/irqchip/irq-digicolor.c
-> +++ b/drivers/irqchip/irq-digicolor.c
-> @@ -1,13 +1,10 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Conexant Digicolor SoCs IRQ chip driver
-> =C2=A0 *
-> =C2=A0 * Author: Baruch Siach <baruch@tkos.co.il>
-> =C2=A0 *
-> =C2=A0 * Copyright (C) 2014 Paradox Innovation Ltd.
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-dw-apb-ictl.c b/drivers/irqchip/irq-dw-a=
-pb-ictl.c
-> index b3673bc1205c..b56eb2414d7f 100644
-> --- a/drivers/irqchip/irq-dw-apb-ictl.c
-> +++ b/drivers/irqchip/irq-dw-apb-ictl.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Synopsys DW APB ICTL irqchip driver.
-> =C2=A0 *
-> @@ -5,10 +6,6 @@
-> =C2=A0 *
-> =C2=A0 * based on GPL'ed 2.6 kernel sources
-> =C2=A0 *=C2=A0 (c) Marvell International Ltd.
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-mvebu-gicp.c b/drivers/irqchip/irq-mvebu=
--gicp.c
-> index 10ff1f49425e..6b7868ffaa4d 100644
-> --- a/drivers/irqchip/irq-mvebu-gicp.c
-> +++ b/drivers/irqchip/irq-mvebu-gicp.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2017 Marvell
-> =C2=A0 *
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-mvebu-icu.c b/drivers/irqchip/irq-mvebu-=
-icu.c
-> index 74ccf72497e0..e5da7568baf9 100644
-> --- a/drivers/irqchip/irq-mvebu-icu.c
-> +++ b/drivers/irqchip/irq-mvebu-icu.c
-> @@ -1,12 +1,9 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2017 Marvell
-> =C2=A0 *
-> =C2=A0 * Hanna Hawa <hannah@marvell.com>
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/interrupt.h>
-> diff --git a/drivers/irqchip/irq-mvebu-odmi.c b/drivers/irqchip/irq-mvebu=
--odmi.c
-> index 94e7eda46e81..9cf3e59a5a67 100644
-> --- a/drivers/irqchip/irq-mvebu-odmi.c
-> +++ b/drivers/irqchip/irq-mvebu-odmi.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2016 Marvell
-> =C2=A0 *
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#define pr_fmt(fmt) "GIC-ODMI: " fmt
-> diff --git a/drivers/irqchip/irq-mvebu-pic.c b/drivers/irqchip/irq-mvebu-=
-pic.c
-> index b33f08eed98f..b03813ad348f 100644
-> --- a/drivers/irqchip/irq-mvebu-pic.c
-> +++ b/drivers/irqchip/irq-mvebu-pic.c
-> @@ -1,12 +1,9 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2016 Marvell
-> =C2=A0 *
-> =C2=A0 * Yehuda Yitschak <yehuday@marvell.com>
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/interrupt.h>
-> diff --git a/drivers/irqchip/irq-ompic.c b/drivers/irqchip/irq-ompic.c
-> index f0e0b435bb1d..8431ea072715 100644
-> --- a/drivers/irqchip/irq-ompic.c
-> +++ b/drivers/irqchip/irq-ompic.c
-> @@ -1,13 +1,10 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Open Multi-Processor Interrupt Controller driver
-> =C2=A0 *
-> =C2=A0 * Copyright (C) 2014 Stefan Kristiansson <stefan.kristiansson@saun=
-alahti.fi>
-> =C2=A0 * Copyright (C) 2017 Stafford Horne <shorne@gmail.com>
-> =C2=A0 *
-> - * This file is licensed under the terms of the GNU General Public Licen=
-se
-> - * version 2.=C2=A0 This program is licensed "as is" without any warrant=
-y of any
-> - * kind, whether express or implied.
-> - *
-> =C2=A0 * The ompic device handles IPI communication between cores in mult=
-i-core
-> =C2=A0 * OpenRISC systems.
-> =C2=A0 *
-> @@ -55,7 +52,6 @@
-> =C2=A0 *=C2=A0=C2=A0 | ompic=C2=A0 |<=3D=3D=3D/=C2=A0=C2=A0=C2=A0 | Devic=
-e |<=3D=3D=3D/
-> =C2=A0 *=C2=A0=C2=A0 |=C2=A0 IPI=C2=A0=C2=A0 |=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 +--------+
-> =C2=A0 *=C2=A0=C2=A0 +--------+*
-> - *
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-orion.c b/drivers/irqchip/irq-orion.c
-> index dddbc05917c0..47bda261f243 100644
-> --- a/drivers/irqchip/irq-orion.c
-> +++ b/drivers/irqchip/irq-orion.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Marvell Orion SoCs IRQ chip driver.
-> =C2=A0 *
-> =C2=A0 * Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-sun4i.c b/drivers/irqchip/irq-sun4i.c
-> index b095d45da75d..54f24c08388c 100644
-> --- a/drivers/irqchip/irq-sun4i.c
-> +++ b/drivers/irqchip/irq-sun4i.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Allwinner A1X SoCs IRQ chip driver.
-> =C2=A0 *
-> @@ -8,10 +9,6 @@
-> =C2=A0 * Based on code from
-> =C2=A0 * Allwinner Technology Co., Ltd. <www.allwinnertech.com>
-> =C2=A0 * Benn Huang <benn@allwinnertech.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-sunxi-nmi.c b/drivers/irqchip/irq-sunxi-=
-nmi.c
-> index 3a5e81ddcb7c..717bb375e987 100644
-> --- a/drivers/irqchip/irq-sunxi-nmi.c
-> +++ b/drivers/irqchip/irq-sunxi-nmi.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Allwinner A20/A31 SoCs NMI IRQ chip driver.
-> =C2=A0 *
-> =C2=A0 * Carlo Caione <carlo.caione@gmail.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#define DRV_NAME	"sunxi-nmi"
-> diff --git a/drivers/irqchip/irq-ts4800.c b/drivers/irqchip/irq-ts4800.c
-> index 1698cd8a43a4..dc4963d07720 100644
-> --- a/drivers/irqchip/irq-ts4800.c
-> +++ b/drivers/irqchip/irq-ts4800.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Multiplexed-IRQs driver for TS-4800's FPGA
-> =C2=A0 *
-> =C2=A0 * Copyright (c) 2015 - Savoir-faire Linux
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/interrupt.h>
-> diff --git a/drivers/irqchip/irqchip.c b/drivers/irqchip/irqchip.c
-> index 689c8e448901..0cbd36eebf3e 100644
-> --- a/drivers/irqchip/irqchip.c
-> +++ b/drivers/irqchip/irqchip.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2012 Thomas Petazzoni
-> =C2=A0 *
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/acpi.h>
-> diff --git a/drivers/irqchip/spear-shirq.c b/drivers/irqchip/spear-shirq.=
-c
-> index 576e55569d77..063f256f44a4 100644
-> --- a/drivers/irqchip/spear-shirq.c
-> +++ b/drivers/irqchip/spear-shirq.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * SPEAr platform shared irq layer source file
-> =C2=A0 *
-> @@ -6,11 +7,8 @@
-> =C2=A0 *
-> =C2=A0 * Copyright (C) 2012 ST Microelectronics
-> =C2=A0 * Shiraz Hashim <shiraz.linux.kernel@gmail.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> +
-> =C2=A0#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-> =C2=A0
-> =C2=A0#include <linux/err.h>
-> diff --git a/include/linux/irqchip.h b/include/linux/irqchip.h
-> index bc4ddacd6ddc..b86f8524e32d 100644
-> --- a/include/linux/irqchip.h
-> +++ b/include/linux/irqchip.h
-> @@ -1,11 +1,8 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2012 Thomas Petazzoni
-> =C2=A0 *
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#ifndef _LINUX_IRQCHIP_H
+On 11/28/26 1:09 PM, Stafford Horne wrote:
+> On Wed, Nov 18, 2026 at 11:21:43AM +0530, Sahil wrote:
+>> On 11/15/26 7:14 AM, Stafford Horne wrote:
+>>> On Fri, Nov 13, 2026 at 10:43:55PM +0530, Sahil wrote:
+>>>> On 11/8/26 1:16 PM, Stafford Horne wrote:
+[...]>>>
+>>> Right, I think for C functions this is fine.  But for OpenRISC assembly I think
+>>> we do not provide enough info for this to work correctly.
+>>>
+>>> For example above _sys_call_handler, is just a label.
+>>>
+>>> In other architectures they do something like this:
+>>>
+>>>       SYM_CODE_START(handle_syscall)
+>>> 	    UNWIND_HINT_UNDEFINED
+>>> 	    csrrd           t0, PERCPU_BASE_KS
+>>> ...
+>>> 	    bl              do_syscall
+>>>
+>>> 	    STACKLEAK_ERASE
+>>> 	    RESTORE_ALL_AND_RET
+>>>       SYM_CODE_END(handle_syscall)
+>>>       _ASM_NOKPROBE(handle_syscall)
+>>>
+>>> The SYM_CODE_START/SYM_CODE_END macros or similar are not used in OpenRISC, I
+>>> think we need something to define the beginning and end of our asm macros
+>>> in order for this to work.
+>>
+>> Sorry, I am still not very clear here. My understanding from the implementation
+>> of kprobe_lookup_name [1] is that the kernel determines which function's/symbol's
+>> range an address belongs to by fetching the symbol that appears before and after
+>> this address in its sequence of symbols (kallsyms_seqs_of_names [2]). Since the
+>> kernel is treating the labels of asm functions also as symbols, it already has
+>> the symbol's offset.
+>>
+>> In OpenRISC, some symbols like _sys_call_handler are wrapped in ENTRY() which is
+>> identical to SYM_FUNC_START() [3], while other labels don't have this wrapper.
+>> Labels without the wrapper are being treated as local symbols while those with
+>> ENTRY() are being treated as global symbols.
+>>
+>> I agree that none of the non-C functions are suffixed with SYM_*_END() which is
+>> where the symbol's size/range is being set [4]. But I don't think this is required
+>> when the kernel performs a lookup on the address to get the corresponding symbol.
+>> Please let me know what your thoughts are.
+> 
+> Right, I am talking about within_kprobe_blacklist [1].  This is used when
+> checking if an address is OK to add a kprobe.  I think this is the main reason
+> for adding _ASM_NOKPROBE.
+> 
+> This uses a list kprobe_blacklist which is initialized in init_kprobes [2] >
+> populate_kprobe_blacklist [3] > kprobe_add_ksym_blacklist [4].  It starts like
+> this:
+> 
+> 	err = populate_kprobe_blacklist(__start_kprobe_blacklist,
+> 					__stop_kprobe_blacklist);
+> 
+> If symbols are not registered with a size attribute the registration will not
+> work correctly.  Blacklist checking will not work.
+> 
+> If we look at our kernel binary we can see that memset, _syscall_call, etc
+> are registed in this blacklist.  However, _syscall_call and memset have a size
+> of 0. Registering it with kprobe_add_ksym_blacklist will likely not work.
+> 
+> This is why we need SYM_CODE_START/SYM_CODE_END or something similar.
+> 
+>      $ readelf -sW vmlinux | grep kprobe_blacklist
+>        1912: c0c16dd8     8 OBJECT  LOCAL  DEFAULT    8 kprobe_blacklist
+>       43341: c0132154    88 FUNC    WEAK   DEFAULT    1 arch_within_kprobe_blacklist
+>       43752: c0cdf6f0     0 NOTYPE  GLOBAL DEFAULT   11 __stop_kprobe_blacklist
+>       48130: c01321ac   400 FUNC    GLOBAL DEFAULT    1 within_kprobe_blacklist
+>       55159: c0cdf5f0     0 NOTYPE  GLOBAL DEFAULT   11 __start_kprobe_blacklist
+>       56666: c0cb00a0    36 FUNC    WEAK   DEFAULT   10 arch_populate_kprobe_blacklist
+> 
+>      ## Dump the list contents of __start_kprobe_blacklist
+>      $ readelf -x .init.data vmlinux | grep -A5 c0cdf5 | tail
+>        0xc0cdf5b4 c0cdadd0 c0cdaddc c0cdade8 c0cdadf4 ................
+>        0xc0cdf5c4 c0cdae00 c0cdae0c c0cdae18 c0cdae24 ...............$
+>        0xc0cdf5d4 c0cdae30 c0cdae3c c0cdae48 c0cdae54 ...0...<...H...T
+>        0xc0cdf5e4 c0cdae60 c0cdae6c 00000000 c0014ac0 ...`...l......J. <-- start
+>        0xc0cdf5f4 c0014b70 c0017000 c0017180 c0017f7c ..Kp..p...q....|
+>        0xc0cdf604 c0a38668 c0a3869c c0a386bc c0a386c8 ...h............
+>        0xc0cdf614 c0a386e4 c0a386e8 c0a386f4 c0a38744 ...............D
+>        0xc0cdf624 c0a3879c c0a387c4 c0a387d4 c0a38868 ...............h
+>        0xc0cdf634 c0a3932c c0a3932c c0a39348 c001b130 ...,...,...H...0
+>        0xc0cdf644 c001ac5c c001afb0 c001aeac c001ad00 ...\............
+> 
+>      ## Check a few symbols
+>      $ readelf -sW vmlinux | grep c0a386c8
+>       10568: c0a386c8     0 NOTYPE  LOCAL  DEFAULT    1 _syscall_call
+>      $ readelf -sW vmlinux | grep c0014ac0
+>       52728: c0014ac0     0 FUNC    GLOBAL DEFAULT    1 memset
+>      $ readelf -sW vmlinux | grep c0017000
+>       39750: c0017000   384 FUNC    GLOBAL DEFAULT    1 simulate_branch
+
+Thank you for the detailed answer. I went through the implementation of how
+symbol info is added to the blacklist and I understand the issue now. I'll
+wrap the asm functions in SYM_CODE_(START|END) (or similar) where relevant in
+the following revision.
+
+> -Stafford
+> 
+> [1] https://elixir.bootlin.com/linux/v7.3.1/source/kernel/kprobes.c#L1472-L1490
+> [2] https://elixir.bootlin.com/linux/v7.3.1/source/kernel/kprobes.c#L2770-L2771
+> [3] https://elixir.bootlin.com/linux/v7.3.1/source/kernel/kprobes.c#L2582-L2609
+> [4] https://elixir.bootlin.com/linux/v7.3.1/source/kernel/kprobes.c#L2511-L2529
+
+Thanks,
+Sahil
+
